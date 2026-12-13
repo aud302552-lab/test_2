@@ -225,6 +225,21 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
+    select.form-input {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px 16px;
+      cursor: pointer;
+    }
+
+    .custom-item-input {
+      margin-top: 8px;
+    }
+
     .form-input:focus {
       outline: none;
       border-color: var(--primary);
@@ -318,13 +333,13 @@
       width: 11%;
     }
     col.col-item {
-      width: 28%;
+      width: 26%;
     }
     col.col-borrower {
-      width: 23%;
+      width: 22%;
     }
     col.col-status {
-      width: 16%;
+      width: 19%;
     }
     col.col-created {
       width: 22%;
@@ -341,32 +356,59 @@
       font-size: 0.85rem;
     }
 
-    .status-badge {
-      display: inline-block;
+    [hidden] {
+      display: none !important;
+    }
+
+    .status-select {
+      appearance: none;
+      -webkit-appearance: none;
       max-width: 100%;
-      padding: 3px 9px;
+      min-width: 92px;
+      padding: 4px 26px 4px 10px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-family: inherit;
+      font-size: 0.82rem;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.35;
       background-color: var(--neutral-bg);
       color: var(--neutral-text);
-      overflow-wrap: anywhere;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      background-size: 13px 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     }
 
-    .status-ok {
+    .status-select.status-ok {
       background-color: var(--ok-bg);
       color: var(--ok-text);
+      border-color: #bbf7d0;
     }
 
-    .status-warn {
+    .status-select.status-warn {
       background-color: var(--warn-bg);
       color: var(--warn-text);
+      border-color: #fde68a;
     }
 
-    .status-late {
+    .status-select.status-late {
       background-color: var(--late-bg);
       color: var(--late-text);
+      border-color: #fecaca;
+    }
+
+    .status-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .status-select:disabled {
+      opacity: 0.65;
+      cursor: wait;
     }
 
     .state-row td {
@@ -410,6 +452,10 @@
         width: 100%;
       }
 
+      table {
+        min-width: 560px;
+      }
+
       thead th,
       tbody td {
         padding: 10px 8px;
@@ -443,14 +489,26 @@
       <h2 class="form-title">เพิ่มรายการยืมใหม่</h2>
       <form id="borrow-form" class="borrow-form" novalidate>
         <div class="form-field">
-          <label for="input-item" class="form-label">ของที่ยืม (item)</label>
+          <label for="input-item" class="form-label">ประเภทอุปกรณ์ที่ยืม (item)</label>
+          <select id="input-item" name="item" class="form-input">
+            <option value="">-- เลือกประเภทอุปกรณ์ --</option>
+            <option value="ลูกฟุตบอล">ลูกฟุตบอล</option>
+            <option value="ลูกวอลเล่">ลูกวอลเล่</option>
+            <option value="ลูกเปตอง">ลูกเปตอง</option>
+            <option value="ลูกบาสเกตบอล">ลูกบาสเกตบอล</option>
+            <option value="ลูกตะกร้อ">ลูกตะกร้อ</option>
+            <option value="ไม้แบดมินตัน">ไม้แบดมินตัน</option>
+            <option value="ลูกปิงปอง">ลูกปิงปอง</option>
+            <option value="__other__">อื่นๆ (ระบุเอง)</option>
+          </select>
           <input
-            id="input-item"
-            name="item"
+            id="input-item-custom"
+            name="item_custom"
             type="text"
-            class="form-input"
-            placeholder="ระบุชื่อสิ่งของที่ยืม"
+            class="form-input custom-item-input"
+            placeholder="ระบุชื่ออุปกรณ์ที่ต้องการยืม"
             autocomplete="off"
+            hidden
           />
           <span id="error-item" class="field-error" role="alert"></span>
         </div>
@@ -487,7 +545,7 @@
           <thead>
             <tr>
               <th scope="col">ID</th>
-              <th scope="col">รายการ (item)</th>
+              <th scope="col">อุปกรณ์ที่ยืม (item)</th>
               <th scope="col">ผู้ยืม (borrower)</th>
               <th scope="col">สถานะ (status)</th>
               <th scope="col">วันที่สร้าง (created_at)</th>
@@ -510,6 +568,8 @@
       const REST_BASE_URL = "https://khipjhqsljuovytmjsps.supabase.co/rest/v1/";
       const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JZTIcWGJyOWfRlpKwd28XQ_K7ONZzeZ";
       const TABLE_NAME = "borrow";
+      const OTHER_ITEM_VALUE = "__other__";
+      const STATUS_OPTIONS = ["ยืมอยู่", "คืนแล้ว"];
 
       const tableBody = document.getElementById("table-body");
       const recordCount = document.getElementById("record-count");
@@ -524,6 +584,7 @@
 
       const borrowForm = document.getElementById("borrow-form");
       const inputItem = document.getElementById("input-item");
+      const inputItemCustom = document.getElementById("input-item-custom");
       const inputBorrower = document.getElementById("input-borrower");
       const errorItem = document.getElementById("error-item");
       const errorBorrower = document.getElementById("error-borrower");
@@ -567,26 +628,53 @@
         errorEl.classList.remove("visible");
       }
 
+      function toggleCustomItemInput() {
+        const isOther = inputItem.value === OTHER_ITEM_VALUE;
+        inputItemCustom.hidden = !isOther;
+        if (!isOther) {
+          inputItemCustom.value = "";
+          inputItemCustom.classList.remove("invalid");
+          inputItemCustom.removeAttribute("aria-invalid");
+        }
+      }
+
       function validateForm() {
-        const item = inputItem.value.trim();
+        const selectedItem = inputItem.value.trim();
+        const customItem = inputItemCustom.value.trim();
+        const isOther = selectedItem === OTHER_ITEM_VALUE;
+        const item = isOther ? customItem : selectedItem;
         const borrower = inputBorrower.value.trim();
         let valid = true;
+        let firstInvalidEl = null;
 
-        if (!item) {
-          setFieldError(inputItem, errorItem, "กรุณากรอกของที่ยืม");
+        if (!selectedItem) {
+          setFieldError(inputItem, errorItem, "กรุณาเลือกประเภทอุปกรณ์ที่ยืม");
+          inputItemCustom.classList.remove("invalid");
+          inputItemCustom.removeAttribute("aria-invalid");
           valid = false;
+          firstInvalidEl = inputItem;
+        } else if (isOther && !customItem) {
+          inputItem.classList.remove("invalid");
+          inputItem.removeAttribute("aria-invalid");
+          setFieldError(inputItemCustom, errorItem, "กรุณากรอกชื่ออุปกรณ์ที่ต้องการยืม");
+          valid = false;
+          firstInvalidEl = inputItemCustom;
         } else {
           clearFieldError(inputItem, errorItem);
+          clearFieldError(inputItemCustom, errorItem);
         }
 
         if (!borrower) {
           setFieldError(inputBorrower, errorBorrower, "กรุณากรอกชื่อผู้ยืม");
           valid = false;
+          if (!firstInvalidEl) {
+            firstInvalidEl = inputBorrower;
+          }
         } else {
           clearFieldError(inputBorrower, errorBorrower);
         }
 
-        return { valid: valid, item: item, borrower: borrower };
+        return { valid: valid, item: item, borrower: borrower, firstInvalidEl: firstInvalidEl };
       }
 
       function setTableMessage(text) {
@@ -617,18 +705,23 @@
         }).format(date);
       }
 
-      function getStatusClass(status) {
+      function getStatusToneClass(status) {
         const s = String(status || "").trim().toLowerCase();
         if (s.includes("คืน") || s.includes("return") || s.includes("done") || s.includes("complete")) {
-          return "status-badge status-ok";
+          return "status-ok";
         }
         if (s.includes("เกิน") || s.includes("overdue") || s.includes("late") || s.includes("cancel")) {
-          return "status-badge status-late";
+          return "status-late";
         }
         if (s.includes("ยืม") || s.includes("borrow") || s.includes("pending") || s.includes("active")) {
-          return "status-badge status-warn";
+          return "status-warn";
         }
-        return "status-badge";
+        return "";
+      }
+
+      function getStatusSelectClass(status) {
+        const tone = getStatusToneClass(status);
+        return tone ? "status-select " + tone : "status-select";
       }
 
       function displayValue(val) {
@@ -636,6 +729,167 @@
           return "-";
         }
         return String(val);
+      }
+
+      async function parseResponseBody(response) {
+        const rawText = await response.text();
+        if (!rawText) {
+          return null;
+        }
+        try {
+          return JSON.parse(rawText);
+        } catch (_) {
+          return rawText;
+        }
+      }
+
+      function extractErrorMessage(parsedBody, response) {
+        if (parsedBody && typeof parsedBody === "object" && parsedBody.message) {
+          return parsedBody.message;
+        }
+        return "HTTP " + response.status + " " + response.statusText;
+      }
+
+      function updateLastUpdated() {
+        lastUpdated.textContent =
+          "อัปเดตล่าสุด: " +
+          new Intl.DateTimeFormat("th-TH", {
+            dateStyle: "medium",
+            timeStyle: "medium"
+          }).format(new Date());
+      }
+
+      async function updateBorrowStatus(rowId, newStatus, selectEl) {
+        const prevStatus = selectEl.dataset.prevStatus || "";
+
+        if (rowId === null || rowId === undefined || rowId === "") {
+          selectEl.value = prevStatus;
+          selectEl.className = getStatusSelectClass(prevStatus);
+          showError(
+            "อัปเดตสถานะไม่สำเร็จ",
+            "ไม่พบค่า ID ของรายการนี้ จึงไม่สามารถแก้ไขสถานะได้",
+            null
+          );
+          return;
+        }
+
+        hideError();
+        selectEl.disabled = true;
+        selectEl.setAttribute("aria-busy", "true");
+
+        const endpoint =
+          REST_BASE_URL +
+          encodeURIComponent(TABLE_NAME) +
+          "?id=eq." +
+          encodeURIComponent(rowId);
+
+        try {
+          const response = await fetch(endpoint, {
+            method: "PATCH",
+            headers: {
+              "apikey": SUPABASE_PUBLISHABLE_KEY,
+              "Content-Type": "application/json",
+              "Accept": "application/json",
+              "Prefer": "return=representation"
+            },
+            body: JSON.stringify({ status: newStatus })
+          });
+
+          const parsedBody = await parseResponseBody(response);
+
+          if (!response.ok) {
+            selectEl.value = prevStatus;
+            selectEl.className = getStatusSelectClass(prevStatus);
+            showError(
+              "อัปเดตสถานะไม่สำเร็จ (HTTP " + response.status + ")",
+              extractErrorMessage(parsedBody, response),
+              {
+                status: response.status,
+                statusText: response.statusText,
+                url: endpoint,
+                response: parsedBody
+              }
+            );
+            return;
+          }
+
+          if (Array.isArray(parsedBody) && parsedBody.length === 0) {
+            selectEl.value = prevStatus;
+            selectEl.className = getStatusSelectClass(prevStatus);
+            showError(
+              "อัปเดตสถานะไม่สำเร็จ",
+              "เซิร์ฟเวอร์ไม่ได้อัปเดตข้อมูล (อาจติดนโยบาย RLS สำหรับการ UPDATE หรือไม่พบรายการ ID นี้)",
+              { url: endpoint, id: rowId, requestedStatus: newStatus, response: parsedBody }
+            );
+            return;
+          }
+
+          const updatedStatus =
+            Array.isArray(parsedBody) && parsedBody[0] && parsedBody[0].status
+              ? String(parsedBody[0].status)
+              : newStatus;
+
+          selectEl.value = updatedStatus;
+          selectEl.dataset.prevStatus = updatedStatus;
+          selectEl.className = getStatusSelectClass(updatedStatus);
+          updateLastUpdated();
+        } catch (err) {
+          selectEl.value = prevStatus;
+          selectEl.className = getStatusSelectClass(prevStatus);
+          showError(
+            "ไม่สามารถอัปเดตสถานะไปยังเซิร์ฟเวอร์ได้",
+            err && err.message ? err.message : String(err),
+            {
+              errorName: err && err.name ? err.name : "Error",
+              url: endpoint,
+              hint: "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต หรือนโยบาย RLS (UPDATE) ของตาราง borrow"
+            }
+          );
+        } finally {
+          selectEl.disabled = false;
+          selectEl.removeAttribute("aria-busy");
+        }
+      }
+
+      function createStatusControl(row) {
+        const currentStatus =
+          row.status === null || row.status === undefined ? "" : String(row.status).trim();
+
+        const select = document.createElement("select");
+        select.className = getStatusSelectClass(currentStatus);
+        select.setAttribute(
+          "aria-label",
+          "สถานะของ " + displayValue(row.item) + " (" + displayValue(row.borrower) + ")"
+        );
+
+        if (!currentStatus) {
+          const emptyOpt = document.createElement("option");
+          emptyOpt.value = "";
+          emptyOpt.textContent = "-";
+          emptyOpt.disabled = true;
+          select.appendChild(emptyOpt);
+        } else if (STATUS_OPTIONS.indexOf(currentStatus) === -1) {
+          const customOpt = document.createElement("option");
+          customOpt.value = currentStatus;
+          customOpt.textContent = currentStatus;
+          select.appendChild(customOpt);
+        }
+
+        STATUS_OPTIONS.forEach(function (statusLabel) {
+          const opt = document.createElement("option");
+          opt.value = statusLabel;
+          opt.textContent = statusLabel;
+          select.appendChild(opt);
+        });
+
+        select.value = currentStatus;
+        select.dataset.prevStatus = select.value;
+
+        select.addEventListener("change", function () {
+          updateBorrowStatus(row.id, select.value, select);
+        });
+
+        return select;
       }
 
       function renderRows(rows) {
@@ -662,10 +916,7 @@
           tdBorrower.textContent = displayValue(row.borrower);
 
           const tdStatus = document.createElement("td");
-          const badge = document.createElement("span");
-          badge.className = getStatusClass(row.status);
-          badge.textContent = displayValue(row.status);
-          tdStatus.appendChild(badge);
+          tdStatus.appendChild(createStatusControl(row));
 
           const tdCreated = document.createElement("td");
           tdCreated.className = "cell-date";
@@ -704,24 +955,12 @@
             }
           });
 
-          const rawText = await response.text();
-          let parsedBody = null;
-
-          try {
-            parsedBody = rawText ? JSON.parse(rawText) : null;
-          } catch (_) {
-            parsedBody = rawText;
-          }
+          const parsedBody = await parseResponseBody(response);
 
           if (!response.ok) {
-            const serverMsg =
-              parsedBody && typeof parsedBody === "object" && parsedBody.message
-                ? parsedBody.message
-                : "HTTP " + response.status + " " + response.statusText;
-
             showError(
               "โหลดข้อมูลไม่สำเร็จ (HTTP " + response.status + ")",
-              serverMsg,
+              extractErrorMessage(parsedBody, response),
               {
                 status: response.status,
                 statusText: response.statusText,
@@ -746,12 +985,7 @@
           }
 
           renderRows(parsedBody);
-          lastUpdated.textContent =
-            "อัปเดตล่าสุด: " +
-            new Intl.DateTimeFormat("th-TH", {
-              dateStyle: "medium",
-              timeStyle: "medium"
-            }).format(new Date());
+          updateLastUpdated();
         } catch (err) {
           showError(
             "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้",
@@ -775,10 +1009,8 @@
 
         const check = validateForm();
         if (!check.valid) {
-          if (!check.item) {
-            inputItem.focus();
-          } else {
-            inputBorrower.focus();
+          if (check.firstInvalidEl) {
+            check.firstInvalidEl.focus();
           }
           return;
         }
@@ -805,24 +1037,12 @@
             })
           });
 
-          const rawText = await response.text();
-          let parsedBody = null;
-
-          try {
-            parsedBody = rawText ? JSON.parse(rawText) : null;
-          } catch (_) {
-            parsedBody = rawText;
-          }
+          const parsedBody = await parseResponseBody(response);
 
           if (!response.ok) {
-            const serverMsg =
-              parsedBody && typeof parsedBody === "object" && parsedBody.message
-                ? parsedBody.message
-                : "HTTP " + response.status + " " + response.statusText;
-
             showError(
               "บันทึกข้อมูลไม่สำเร็จ (HTTP " + response.status + ")",
-              serverMsg,
+              extractErrorMessage(parsedBody, response),
               {
                 status: response.status,
                 statusText: response.statusText,
@@ -834,7 +1054,9 @@
           }
 
           borrowForm.reset();
+          toggleCustomItemInput();
           clearFieldError(inputItem, errorItem);
+          clearFieldError(inputItemCustom, errorItem);
           clearFieldError(inputBorrower, errorBorrower);
           await loadBorrowList();
         } catch (err) {
@@ -878,9 +1100,19 @@
       refreshBtn.addEventListener("click", loadBorrowList);
       borrowForm.addEventListener("submit", handleBorrowSubmit);
 
-      inputItem.addEventListener("input", function () {
-        if (inputItem.value.trim()) {
+      inputItem.addEventListener("change", function () {
+        toggleCustomItemInput();
+        if (inputItem.value === OTHER_ITEM_VALUE) {
           clearFieldError(inputItem, errorItem);
+          inputItemCustom.focus();
+        } else if (inputItem.value.trim()) {
+          clearFieldError(inputItem, errorItem);
+        }
+      });
+
+      inputItemCustom.addEventListener("input", function () {
+        if (inputItemCustom.value.trim()) {
+          clearFieldError(inputItemCustom, errorItem);
         }
       });
 
@@ -889,6 +1121,8 @@
           clearFieldError(inputBorrower, errorBorrower);
         }
       });
+
+      toggleCustomItemInput();
 
       loadBorrowList();
     })();
