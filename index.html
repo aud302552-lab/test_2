@@ -3,27 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>รายการยืม-คืน (borrow)</title>
+  <title>ระบบยืม-คืนอุปกรณ์กีฬา (borrow)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --text: #1e293b;
+      --bg: #f1f5fb;
+      --bg-mesh-1: rgba(59, 130, 246, 0.14);
+      --bg-mesh-2: rgba(16, 185, 129, 0.12);
+      --bg-mesh-3: rgba(245, 158, 11, 0.1);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-muted: #f8fafc;
+      --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: rgba(148, 163, 184, 0.28);
+      --border-strong: rgba(148, 163, 184, 0.45);
       --primary: #2563eb;
+      --primary-2: #4f46e5;
       --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
       --danger-bg: #fef2f2;
       --danger-border: #fecaca;
       --danger-text: #991b1b;
-      --ok-bg: #dcfce7;
-      --ok-text: #166534;
+      --ok: #10b981;
+      --ok-bg: #d1fae5;
+      --ok-text: #065f46;
+      --warn: #f59e0b;
       --warn-bg: #fef3c7;
       --warn-text: #92400e;
       --late-bg: #fee2e2;
       --late-text: #991b1b;
       --neutral-bg: #f1f5f9;
       --neutral-text: #334155;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.1), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+      --shadow-glow: 0 8px 24px -4px rgba(37, 99, 235, 0.35);
+      --skeleton-base: #e2e8f0;
+      --skeleton-shine: #f8fafc;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-mesh-1: rgba(59, 130, 246, 0.18);
+      --bg-mesh-2: rgba(16, 185, 129, 0.13);
+      --bg-mesh-3: rgba(139, 92, 246, 0.14);
+      --surface: rgba(15, 23, 42, 0.84);
+      --surface-solid: #111c33;
+      --surface-muted: #17233b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(148, 163, 184, 0.32);
+      --primary: #3b82f6;
+      --primary-2: #6366f1;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --danger-bg: rgba(127, 29, 29, 0.35);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --danger-text: #fecaca;
+      --ok: #34d399;
+      --ok-bg: rgba(16, 185, 129, 0.18);
+      --ok-text: #6ee7b7;
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --warn-text: #fcd34d;
+      --late-bg: rgba(239, 68, 68, 0.2);
+      --late-text: #fca5a5;
+      --neutral-bg: #1e293b;
+      --neutral-text: #cbd5e1;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 16px 36px -8px rgba(0, 0, 0, 0.45);
+      --shadow-glow: 0 8px 26px -4px rgba(59, 130, 246, 0.4);
+      --skeleton-base: #1e293b;
+      --skeleton-shine: #2a3952;
     }
 
     *,
@@ -41,51 +95,120 @@
       overflow-x: hidden;
       background-color: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Thai", sans-serif;
+      font-family: "Plus Jakarta Sans", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
       -webkit-text-size-adjust: 100%;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* พื้นหลัง Mesh Gradient นุ่มนวล */
+    .bg-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(600px circle at 10% 8%, var(--bg-mesh-1), transparent 60%),
+        radial-gradient(520px circle at 90% 15%, var(--bg-mesh-2), transparent 55%),
+        radial-gradient(560px circle at 50% 95%, var(--bg-mesh-3), transparent 60%);
     }
 
     .container {
       width: 100%;
-      max-width: 1024px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 20px 18px 40px;
     }
 
+    /* Header */
     .header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    .title-group {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #ffffff;
+      box-shadow: var(--shadow-glow);
+      flex-shrink: 0;
+      animation: floatGentle 4s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--text) 30%, var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .count-badge {
+    .live-pill {
       display: inline-flex;
       align-items: center;
-      padding: 2px 10px;
+      gap: 6px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: #e0e7ff;
-      color: #1e40af;
-      font-size: 0.85rem;
-      font-weight: 600;
-      white-space: nowrap;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
     .actions {
@@ -97,23 +220,202 @@
     .btn {
       appearance: none;
       border: none;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      border-radius: 11px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
-      background-color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #ffffff;
-      transition: background-color 0.15s ease, opacity 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.15s ease, filter 0.15s ease;
     }
 
     .btn:hover:not(:disabled) {
-      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-glow);
+      filter: brightness(1.05);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
     }
 
     .btn:disabled {
-      opacity: 0.6;
+      opacity: 0.65;
       cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-solid);
+      box-shadow: var(--shadow-md);
+      filter: none;
+    }
+
+    .icon-spin {
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* การ์ดกระจก (Glass Card) */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      width: 100%;
+      overflow: hidden;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* แถบสถิติแบบคลิกกรองได้ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      appearance: none;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text);
+      font-family: inherit;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-card.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow-md);
+    }
+
+    .stat-card[data-filter="borrowed"].active {
+      border-color: var(--warn);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18), var(--shadow-md);
+    }
+
+    .stat-card[data-filter="returned"].active {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18), var(--shadow-md);
+    }
+
+    .stat-meta {
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.all {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .stat-icon.borrowed {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .stat-icon.returned {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    /* Progress bar ความคืบหน้าการคืน */
+    .progress-wrap {
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 9px;
+      background: var(--neutral-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--ok));
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-pct {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ok-text);
+      min-width: 44px;
+      text-align: right;
     }
 
     /* แผงแสดง Error บนหน้าจอ */
@@ -123,10 +425,16 @@
       padding: 14px 16px;
       background-color: var(--danger-bg);
       border: 1px solid var(--danger-border);
-      border-left: 4px solid #dc2626;
-      border-radius: 10px;
+      border-left: 4px solid #ef4444;
+      border-radius: 14px;
       color: var(--danger-text);
       width: 100%;
+      animation: slideDown 0.22s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .error-panel.visible {
@@ -151,9 +459,10 @@
       background: transparent;
       border: 1px solid var(--danger-border);
       color: var(--danger-text);
-      border-radius: 6px;
-      padding: 2px 8px;
+      border-radius: 8px;
+      padding: 3px 10px;
       font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -166,12 +475,12 @@
     .error-detail {
       margin: 0;
       padding: 10px;
-      background: #ffffff;
+      background: var(--surface-solid);
       border: 1px solid var(--danger-border);
-      border-radius: 6px;
+      border-radius: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.8rem;
-      color: #7f1d1d;
+      color: var(--danger-text);
       white-space: pre-wrap;
       word-break: break-word;
       max-height: 200px;
@@ -181,21 +490,83 @@
     /* ฟอร์มเพิ่มรายการยืม */
     .form-card {
       margin-bottom: 16px;
-      padding: 16px;
+      padding: 18px;
+    }
+
+    .form-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .form-title {
-      margin: 0 0 12px 0;
-      font-size: 1rem;
-      font-weight: 700;
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
       color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .borrow-form {
+    .form-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ปุ่มเลือกอุปกรณ์แบบการ์ดจิ๋ว (Equipment Chips) */
+    .equip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .equip-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .equip-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .equip-chip.selected {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: var(--shadow-glow);
+      transform: scale(1.03);
+    }
+
+    .equip-chip .chip-emoji {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .borrow-form-row {
       display: grid;
-      grid-template-columns: 1fr 1fr auto;
+      grid-template-columns: 1fr auto;
       gap: 12px;
       align-items: start;
+      margin-top: 12px;
     }
 
     .form-field {
@@ -205,8 +576,8 @@
     }
 
     .form-label {
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--text);
       margin-bottom: 6px;
       line-height: 1.4;
@@ -214,53 +585,48 @@
 
     .form-input {
       width: 100%;
-      height: 40px;
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      height: 42px;
+      padding: 8px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
       font-family: inherit;
       font-size: 0.92rem;
       color: var(--text);
-      background-color: #ffffff;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    select.form-input {
-      appearance: none;
-      -webkit-appearance: none;
-      padding-right: 34px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
-      background-size: 16px 16px;
-      cursor: pointer;
+      background-color: var(--surface-solid);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
     }
 
     .custom-item-input {
       margin-top: 8px;
+      animation: slideDown 0.2s ease;
     }
 
     .form-input:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
     .form-input.invalid {
-      border-color: #dc2626;
-      background-color: #fffafa;
+      border-color: #ef4444;
+      background-color: var(--danger-bg);
     }
 
     .form-input.invalid:focus {
-      border-color: #dc2626;
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+    }
+
+    .equip-grid.invalid .equip-chip {
+      border-color: rgba(239, 68, 68, 0.6);
     }
 
     .field-error {
       display: none;
-      margin-top: 5px;
+      margin-top: 6px;
       font-size: 0.8rem;
-      color: #dc2626;
+      font-weight: 600;
+      color: #ef4444;
       line-height: 1.35;
     }
 
@@ -268,26 +634,156 @@
       display: block;
     }
 
+    /* ปุ่มผู้ยืมล่าสุด (Quick-Fill Pills) */
+    .quick-borrowers {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .quick-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .quick-pill {
+      appearance: none;
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .quick-pill:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
     .form-submit-wrap {
       padding-top: 25px;
     }
 
     .btn-save {
-      height: 40px;
-      padding: 0 20px;
+      height: 42px;
+      padding: 0 22px;
       white-space: nowrap;
     }
 
-    /* การ์ดตาราง */
-    .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-      width: 100%;
-      overflow: hidden;
+    /* แถบค้นหาและตัวกรองเหนือตาราง */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-muted);
     }
 
+    .filter-pills {
+      display: inline-flex;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--text);
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 320px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 6px 32px 6px 34px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 50%;
+      background: var(--neutral-bg);
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .search-clear:hover {
+      color: var(--text);
+    }
+
+    /* ตาราง */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -301,21 +797,45 @@
     }
 
     thead th {
-      background-color: #f8fafc;
+      background-color: var(--surface-muted);
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
       text-align: left;
-      padding: 12px 10px;
+      padding: 12px 12px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
 
+    tbody tr {
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr.row-enter {
+      animation: rowFadeIn 0.32s ease both;
+    }
+
+    @keyframes rowFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    tbody tr.row-flash {
+      animation: flashSuccess 0.9s ease;
+    }
+
+    @keyframes flashSuccess {
+      0% { background-color: rgba(16, 185, 129, 0.24); }
+      100% { background-color: transparent; }
+    }
+
     tbody td {
-      padding: 12px 10px;
+      padding: 12px 12px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
-      vertical-align: top;
+      font-size: 0.9rem;
+      vertical-align: middle;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -325,156 +845,390 @@
     }
 
     tbody tr:hover {
-      background-color: #f8fafc;
+      background-color: var(--primary-soft);
     }
 
-    /* สัดส่วนคอลัมน์ให้พอดีจอ iPad ทั้งแนวตั้ง (768px) และแนวนอน (1024px) โดยไม่ล้นจอ */
-    col.col-id {
-      width: 11%;
-    }
-    col.col-item {
-      width: 26%;
-    }
-    col.col-borrower {
-      width: 22%;
-    }
-    col.col-status {
-      width: 19%;
-    }
-    col.col-created {
-      width: 22%;
-    }
+    /* สัดส่วนคอลัมน์พอดี iPad (768px / 1024px) และ Desktop */
+    col.col-id { width: 10%; }
+    col.col-item { width: 24%; }
+    col.col-borrower { width: 21%; }
+    col.col-status { width: 25%; }
+    col.col-created { width: 20%; }
 
     .cell-id {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
+    }
+
+    .item-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .item-badge-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .borrower-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .avatar-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #60a5fa, #6366f1);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
 
     .cell-date {
       color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* Segmented Toggle สถานะ (กด 1 ครั้งสลับ ยืมอยู่ / คืนแล้ว) */
+    .status-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      max-width: 100%;
+    }
+
+    .status-opt {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+    }
+
+    .status-opt:hover:not(:disabled):not(.active) {
+      color: var(--text);
+    }
+
+    .status-opt:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .status-opt.active.borrowed {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      box-shadow: 0 1px 4px rgba(245, 158, 11, 0.25);
+    }
+
+    .status-opt.active.returned {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      box-shadow: 0 1px 4px rgba(16, 185, 129, 0.25);
+    }
+
+    .status-opt:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .legacy-status-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .legacy-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--late-bg);
+      color: var(--late-text);
+    }
+
+    /* Skeleton Loader */
+    .skeleton-bar {
+      height: 14px;
+      border-radius: 7px;
+      background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.25s infinite linear;
+    }
+
+    .skeleton-pill {
+      height: 28px;
+      width: 130px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.25s infinite linear;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+    }
+
+    .empty-emoji {
+      font-size: 2.3rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .empty-title {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .empty-sub {
+      margin: 0 0 12px;
       font-size: 0.85rem;
+    }
+
+    .footer-meta {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Toast แจ้งเตือนมุมขวาล่าง */
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100vw - 36px);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 30px -6px rgba(15, 23, 42, 0.25);
+      font-size: 0.88rem;
+      font-weight: 700;
+      animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .toast.success {
+      border-left: 4px solid var(--ok);
+    }
+
+    .toast.info {
+      border-left: 4px solid var(--primary);
+    }
+
+    .toast.leaving {
+      animation: toastOut 0.22s ease forwards;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(8px) scale(0.96); }
+    }
+
+    /* Confetti Layer */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 70;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      will-change: transform, opacity;
     }
 
     [hidden] {
       display: none !important;
     }
 
-    .status-select {
-      appearance: none;
-      -webkit-appearance: none;
-      max-width: 100%;
-      min-width: 92px;
-      padding: 4px 26px 4px 10px;
-      border: 1px solid rgba(15, 23, 42, 0.1);
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      line-height: 1.35;
-      background-color: var(--neutral-bg);
-      color: var(--neutral-text);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 8px center;
-      background-size: 13px 13px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
-    }
-
-    .status-select.status-ok {
-      background-color: var(--ok-bg);
-      color: var(--ok-text);
-      border-color: #bbf7d0;
-    }
-
-    .status-select.status-warn {
-      background-color: var(--warn-bg);
-      color: var(--warn-text);
-      border-color: #fde68a;
-    }
-
-    .status-select.status-late {
-      background-color: var(--late-bg);
-      color: var(--late-text);
-      border-color: #fecaca;
-    }
-
-    .status-select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
-    }
-
-    .status-select:disabled {
-      opacity: 0.65;
-      cursor: wait;
-    }
-
-    .state-row td {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .footer-meta {
-      margin-top: 10px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: right;
-    }
-
-    /* ปรับสำหรับหน้าจอขนาดเล็กกว่า iPad (มือถือ) */
-    @media (max-width: 640px) {
+    /* Responsive Mobile */
+    @media (max-width: 680px) {
       .container {
-        padding: 12px;
+        padding: 14px 12px 32px;
       }
 
-      h1 {
-        font-size: 1.15rem;
-      }
-
-      .form-card {
-        padding: 12px;
-      }
-
-      .borrow-form {
+      .stats-grid {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 8px;
+      }
+
+      .stat-card {
+        padding: 12px 14px;
+      }
+
+      .borrow-form-row {
+        grid-template-columns: 1fr;
       }
 
       .form-submit-wrap {
-        padding-top: 4px;
+        padding-top: 2px;
       }
 
       .btn-save {
         width: 100%;
       }
 
-      table {
-        min-width: 560px;
+      .search-box {
+        max-width: none;
+        width: 100%;
       }
 
-      thead th,
-      tbody td {
-        padding: 10px 8px;
-        font-size: 0.84rem;
+      table {
+        min-width: 610px;
+      }
+
+      .toast-stack {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 <body>
+  <div class="bg-backdrop" aria-hidden="true"></div>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
   <main class="container">
     <header class="header">
-      <div class="title-group">
-        <h1>รายการยืม-คืน</h1>
-        <span id="record-count" class="count-badge">0 รายการ</span>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🏅</div>
+        <div class="brand-text">
+          <div class="title-row">
+            <h1>ระบบยืม-คืนอุปกรณ์กีฬา</h1>
+            <span class="live-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>พร้อมใช้งาน</span>
+            </span>
+          </div>
+          <p class="subtitle">เลือกประเภทอุปกรณ์ แตะเปลี่ยนสถานะได้ทันทีในคลิกเดียว</p>
+        </div>
       </div>
+
       <div class="actions">
-        <button id="refresh-btn" class="btn" type="button">รีเฟรชข้อมูล</button>
+        <button id="theme-btn" class="btn btn-ghost" type="button" aria-label="สลับโหมดสี">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">โหมดมืด</span>
+        </button>
+        <button id="refresh-btn" class="btn" type="button">
+          <svg id="refresh-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span id="refresh-label">รีเฟรชข้อมูล</span>
+        </button>
       </div>
     </header>
+
+    <!-- การ์ดสถิติ (คลิกเพื่อกรองตารางได้) -->
+    <section class="stats-grid" aria-label="สรุปสถานะการยืม-คืน">
+      <button type="button" class="stat-card active" data-filter="all">
+        <div class="stat-meta">
+          <div class="stat-label">รายการทั้งหมด</div>
+          <div id="stat-total" class="stat-value">0</div>
+        </div>
+        <div class="stat-icon all" aria-hidden="true">📋</div>
+      </button>
+
+      <button type="button" class="stat-card" data-filter="borrowed">
+        <div class="stat-meta">
+          <div class="stat-label">กำลังยืมอยู่</div>
+          <div id="stat-borrowed" class="stat-value">0</div>
+        </div>
+        <div class="stat-icon borrowed" aria-hidden="true">⏳</div>
+      </button>
+
+      <button type="button" class="stat-card" data-filter="returned">
+        <div class="stat-meta">
+          <div class="stat-label">คืนแล้ว</div>
+          <div id="stat-returned" class="stat-value">0</div>
+        </div>
+        <div class="stat-icon returned" aria-hidden="true">✅</div>
+      </button>
+    </section>
+
+    <section class="card progress-wrap" aria-label="อัตราการคืนอุปกรณ์">
+      <span class="progress-label">ความคืบหน้าการคืน</span>
+      <div class="progress-track">
+        <div id="return-progress-fill" class="progress-fill"></div>
+      </div>
+      <span id="return-progress-pct" class="progress-pct">0%</span>
+    </section>
 
     <section id="error-panel" class="error-panel" role="alert" aria-live="assertive">
       <div class="error-header">
@@ -486,21 +1240,41 @@
     </section>
 
     <section class="card form-card" aria-label="เพิ่มรายการยืมใหม่">
-      <h2 class="form-title">เพิ่มรายการยืมใหม่</h2>
-      <form id="borrow-form" class="borrow-form" novalidate>
+      <div class="form-head">
+        <h2 class="form-title">✨ เพิ่มรายการยืมใหม่</h2>
+        <span class="form-hint">แตะเลือกอุปกรณ์ด้านล่าง แล้วระบุชื่อผู้ยืม</span>
+      </div>
+
+      <form id="borrow-form" novalidate>
         <div class="form-field">
-          <label for="input-item" class="form-label">ประเภทอุปกรณ์ที่ยืม (item)</label>
-          <select id="input-item" name="item" class="form-input">
-            <option value="">-- เลือกประเภทอุปกรณ์ --</option>
-            <option value="ลูกฟุตบอล">ลูกฟุตบอล</option>
-            <option value="ลูกวอลเล่">ลูกวอลเล่</option>
-            <option value="ลูกเปตอง">ลูกเปตอง</option>
-            <option value="ลูกบาสเกตบอล">ลูกบาสเกตบอล</option>
-            <option value="ลูกตะกร้อ">ลูกตะกร้อ</option>
-            <option value="ไม้แบดมินตัน">ไม้แบดมินตัน</option>
-            <option value="ลูกปิงปอง">ลูกปิงปอง</option>
-            <option value="__other__">อื่นๆ (ระบุเอง)</option>
-          </select>
+          <label class="form-label">ประเภทอุปกรณ์ที่ยืม (item)</label>
+          <input type="hidden" id="input-item" name="item" value="" />
+          <div id="equip-grid" class="equip-grid" role="radiogroup" aria-label="เลือกประเภทอุปกรณ์">
+            <button type="button" class="equip-chip" data-value="ลูกฟุตบอล" role="radio" aria-checked="false">
+              <span class="chip-emoji" aria-hidden="true">⚽</span><span>ลูกฟุตบอล</span>
+            </button>
+            <button type="button" class="equip-chip" data-value="ลูกวอลเล่" role="radio" aria-checked="false">
+              <span class="chip-emoji" aria-hidden="true">🏐</span><span>ลูกวอลเล่</span>
+            </button>
+            <button type="button" class="equip-chip" data-value="ลูกเปตอง" role="radio" aria-checked="false">
+              <span class="chip-emoji" aria-hidden="true">🥎</span><span>ลูกเปตอง</span>
+            </button>
+            <button type="button" class="equip-chip" data-value="ลูกบาสเกตบอล" role="radio" aria-checked="false">
+              <span class="chip-emoji" aria-hidden="true">🏀</span><span>ลูกบาสเกตบอล</span>
+            </button>
+            <button type="button" class="equip-chip" data-value="ลูกตะกร้อ" role="radio" aria-checked="false">
+              <span class="chip-emoji" aria-hidden="true">🟡</span><span>ลูกตะกร้อ</span>
+            </button>
+            <button type="button" class="equip-chip" data-value="ไม้แบดมินตัน" role="radio" aria-checked="false">
+              <span class="chip-emoji" aria-hidden="true">🏸</span><span>ไม้แบดมินตัน</span>
+            </button>
+            <button type="button" class="equip-chip" data-value="ลูกปิงปอง" role="radio" aria-checked="false">
+              <span class="chip-emoji" aria-hidden="true">🏓</span><span>ลูกปิงปอง</span>
+            </button>
+            <button type="button" class="equip-chip" data-value="__other__" role="radio" aria-checked="false">
+              <span class="chip-emoji" aria-hidden="true">✏️</span><span>อื่นๆ (ระบุเอง)</span>
+            </button>
+          </div>
           <input
             id="input-item-custom"
             name="item_custom"
@@ -513,26 +1287,57 @@
           <span id="error-item" class="field-error" role="alert"></span>
         </div>
 
-        <div class="form-field">
-          <label for="input-borrower" class="form-label">ผู้ยืม (borrower)</label>
-          <input
-            id="input-borrower"
-            name="borrower"
-            type="text"
-            class="form-input"
-            placeholder="ระบุชื่อผู้ยืม"
-            autocomplete="off"
-          />
-          <span id="error-borrower" class="field-error" role="alert"></span>
-        </div>
+        <div class="borrow-form-row">
+          <div class="form-field">
+            <label for="input-borrower" class="form-label">ผู้ยืม (borrower)</label>
+            <input
+              id="input-borrower"
+              name="borrower"
+              type="text"
+              class="form-input"
+              placeholder="ระบุชื่อผู้ยืม เช่น น้องบีม, ห้อง ม.3/2"
+              autocomplete="off"
+            />
+            <span id="error-borrower" class="field-error" role="alert"></span>
+            <div id="quick-borrowers" class="quick-borrowers" hidden></div>
+          </div>
 
-        <div class="form-submit-wrap">
-          <button id="save-btn" class="btn btn-save" type="submit">บันทึก</button>
+          <div class="form-submit-wrap">
+            <button id="save-btn" class="btn btn-save" type="submit">
+              <span aria-hidden="true">💾</span>
+              <span id="save-btn-label">บันทึกการยืม</span>
+            </button>
+          </div>
         </div>
       </form>
     </section>
 
     <section class="card" aria-label="ตารางข้อมูลการยืม">
+      <div class="toolbar">
+        <div class="filter-pills" role="tablist" aria-label="กรองตามสถานะ">
+          <button type="button" class="filter-pill active" data-filter="all">ทั้งหมด</button>
+          <button type="button" class="filter-pill" data-filter="borrowed">ยืมอยู่</button>
+          <button type="button" class="filter-pill" data-filter="returned">คืนแล้ว</button>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            id="search-input"
+            type="search"
+            class="search-input"
+            placeholder="ค้นหาอุปกรณ์หรือชื่อผู้ยืม... (กด /)"
+            autocomplete="off"
+          />
+          <button id="search-clear" class="search-clear" type="button" aria-label="ล้างคำค้นหา" hidden>×</button>
+        </div>
+      </div>
+
       <div class="table-wrap">
         <table>
           <colgroup>
@@ -551,16 +1356,15 @@
               <th scope="col">วันที่สร้าง (created_at)</th>
             </tr>
           </thead>
-          <tbody id="table-body">
-            <tr class="state-row">
-              <td colspan="5">กำลังโหลดข้อมูล...</td>
-            </tr>
-          </tbody>
+          <tbody id="table-body"></tbody>
         </table>
       </div>
     </section>
 
-    <div id="last-updated" class="footer-meta"></div>
+    <div class="footer-meta">
+      <span id="visible-count">แสดง 0 รายการ</span>
+      <span id="last-updated"></span>
+    </div>
   </main>
 
   <script>
@@ -569,12 +1373,36 @@
       const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JZTIcWGJyOWfRlpKwd28XQ_K7ONZzeZ";
       const TABLE_NAME = "borrow";
       const OTHER_ITEM_VALUE = "__other__";
-      const STATUS_OPTIONS = ["ยืมอยู่", "คืนแล้ว"];
+      const THEME_STORAGE_KEY = "borrow_ui_theme";
+      const STATUS_BORROWED = "ยืมอยู่";
+      const STATUS_RETURNED = "คืนแล้ว";
+
+      const EQUIPMENT_ICONS = {
+        "ลูกฟุตบอล": "⚽",
+        "ลูกวอลเล่": "🏐",
+        "ลูกเปตอง": "🥎",
+        "ลูกบาสเกตบอล": "🏀",
+        "ลูกตะกร้อ": "🟡",
+        "ไม้แบดมินตัน": "🏸",
+        "ลูกปิงปอง": "🏓"
+      };
 
       const tableBody = document.getElementById("table-body");
-      const recordCount = document.getElementById("record-count");
       const refreshBtn = document.getElementById("refresh-btn");
+      const refreshIcon = document.getElementById("refresh-icon");
+      const refreshLabel = document.getElementById("refresh-label");
       const lastUpdated = document.getElementById("last-updated");
+      const visibleCount = document.getElementById("visible-count");
+
+      const themeBtn = document.getElementById("theme-btn");
+      const themeIcon = document.getElementById("theme-icon");
+      const themeLabel = document.getElementById("theme-label");
+
+      const statTotal = document.getElementById("stat-total");
+      const statBorrowed = document.getElementById("stat-borrowed");
+      const statReturned = document.getElementById("stat-returned");
+      const returnProgressFill = document.getElementById("return-progress-fill");
+      const returnProgressPct = document.getElementById("return-progress-pct");
 
       const errorPanel = document.getElementById("error-panel");
       const errorTitle = document.getElementById("error-title");
@@ -583,13 +1411,136 @@
       const errorClose = document.getElementById("error-close");
 
       const borrowForm = document.getElementById("borrow-form");
+      const equipGrid = document.getElementById("equip-grid");
+      const equipChips = Array.prototype.slice.call(equipGrid.querySelectorAll(".equip-chip"));
       const inputItem = document.getElementById("input-item");
       const inputItemCustom = document.getElementById("input-item-custom");
       const inputBorrower = document.getElementById("input-borrower");
+      const quickBorrowersEl = document.getElementById("quick-borrowers");
       const errorItem = document.getElementById("error-item");
       const errorBorrower = document.getElementById("error-borrower");
       const saveBtn = document.getElementById("save-btn");
+      const saveBtnLabel = document.getElementById("save-btn-label");
 
+      const searchInput = document.getElementById("search-input");
+      const searchClear = document.getElementById("search-clear");
+      const filterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+      const toastStack = document.getElementById("toast-stack");
+      const confettiLayer = document.getElementById("confetti-layer");
+
+      let allRows = [];
+      let activeFilter = "all";
+      let searchQuery = "";
+      let flashedRowId = null;
+      const statCounts = { total: 0, borrowed: 0, returned: 0 };
+
+      /* ---------------- Theme ---------------- */
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        if (isDark) {
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeIcon.textContent = "☀️";
+          themeLabel.textContent = "โหมดสว่าง";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          themeIcon.textContent = "🌙";
+          themeLabel.textContent = "โหมดมืด";
+        }
+      }
+
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem(THEME_STORAGE_KEY);
+          if (saved === "dark" || saved === "light") {
+            applyTheme(saved);
+            return;
+          }
+        } catch (_) {}
+        const prefersDark =
+          window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(prefersDark ? "dark" : "light");
+      }
+
+      function toggleTheme() {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, next);
+        } catch (_) {}
+      }
+
+      /* ---------------- Toast & Confetti ---------------- */
+      function showToast(message, type) {
+        const toast = document.createElement("div");
+        toast.className = "toast " + (type || "info");
+
+        const icon = document.createElement("span");
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = type === "success" ? "🎉" : "✨";
+
+        const text = document.createElement("span");
+        text.textContent = message;
+
+        toast.appendChild(icon);
+        toast.appendChild(text);
+        toastStack.appendChild(toast);
+
+        window.setTimeout(function () {
+          toast.classList.add("leaving");
+          window.setTimeout(function () {
+            if (toast.parentNode) {
+              toast.parentNode.removeChild(toast);
+            }
+          }, 240);
+        }, 2600);
+      }
+
+      function launchConfetti(originEl) {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return;
+        }
+        const rect = originEl
+          ? originEl.getBoundingClientRect()
+          : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+        const colors = ["#2563eb", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#06b6d4"];
+
+        for (let i = 0; i < 18; i++) {
+          const piece = document.createElement("span");
+          piece.className = "confetti-piece";
+          piece.style.left = originX + "px";
+          piece.style.top = originY + "px";
+          piece.style.backgroundColor = colors[i % colors.length];
+          confettiLayer.appendChild(piece);
+
+          const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.4;
+          const velocity = 45 + Math.random() * 85;
+          const dx = Math.cos(angle) * velocity;
+          const dy = Math.sin(angle) * velocity - 35;
+          const rot = (Math.random() - 0.5) * 420;
+
+          if (piece.animate) {
+            const anim = piece.animate(
+              [
+                { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1 },
+                { transform: "translate(" + dx + "px, " + (dy + 55) + "px) rotate(" + rot + "deg) scale(0.4)", opacity: 0 }
+              ],
+              { duration: 680 + Math.random() * 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+            );
+            anim.onfinish = function () {
+              if (piece.parentNode) {
+                piece.parentNode.removeChild(piece);
+              }
+            };
+          } else if (piece.parentNode) {
+            piece.parentNode.removeChild(piece);
+          }
+        }
+      }
+
+      /* ---------------- Error & Form Helpers ---------------- */
       function showError(title, message, detailObj) {
         errorTitle.textContent = title || "เกิดข้อผิดพลาด";
         errorMessage.textContent = message || "ไม่สามารถดึงข้อมูลจากเซิร์ฟเวอร์ได้";
@@ -614,22 +1565,29 @@
         errorDetail.textContent = "";
       }
 
-      function setFieldError(inputEl, errorEl, message) {
-        inputEl.classList.add("invalid");
-        inputEl.setAttribute("aria-invalid", "true");
+      function setFieldError(targetEl, errorEl, message) {
+        targetEl.classList.add("invalid");
+        targetEl.setAttribute("aria-invalid", "true");
         errorEl.textContent = message;
         errorEl.classList.add("visible");
       }
 
-      function clearFieldError(inputEl, errorEl) {
-        inputEl.classList.remove("invalid");
-        inputEl.removeAttribute("aria-invalid");
+      function clearFieldError(targetEl, errorEl) {
+        targetEl.classList.remove("invalid");
+        targetEl.removeAttribute("aria-invalid");
         errorEl.textContent = "";
         errorEl.classList.remove("visible");
       }
 
-      function toggleCustomItemInput() {
-        const isOther = inputItem.value === OTHER_ITEM_VALUE;
+      function selectEquipmentChip(value) {
+        inputItem.value = value;
+        equipChips.forEach(function (chip) {
+          const isMatch = chip.dataset.value === value;
+          chip.classList.toggle("selected", isMatch);
+          chip.setAttribute("aria-checked", isMatch ? "true" : "false");
+        });
+
+        const isOther = value === OTHER_ITEM_VALUE;
         inputItemCustom.hidden = !isOther;
         if (!isOther) {
           inputItemCustom.value = "";
@@ -648,19 +1606,19 @@
         let firstInvalidEl = null;
 
         if (!selectedItem) {
-          setFieldError(inputItem, errorItem, "กรุณาเลือกประเภทอุปกรณ์ที่ยืม");
+          setFieldError(equipGrid, errorItem, "กรุณาแตะเลือกประเภทอุปกรณ์ที่ยืม");
           inputItemCustom.classList.remove("invalid");
           inputItemCustom.removeAttribute("aria-invalid");
           valid = false;
-          firstInvalidEl = inputItem;
+          firstInvalidEl = equipChips[0];
         } else if (isOther && !customItem) {
-          inputItem.classList.remove("invalid");
-          inputItem.removeAttribute("aria-invalid");
+          equipGrid.classList.remove("invalid");
+          equipGrid.removeAttribute("aria-invalid");
           setFieldError(inputItemCustom, errorItem, "กรุณากรอกชื่ออุปกรณ์ที่ต้องการยืม");
           valid = false;
           firstInvalidEl = inputItemCustom;
         } else {
-          clearFieldError(inputItem, errorItem);
+          clearFieldError(equipGrid, errorItem);
           clearFieldError(inputItemCustom, errorItem);
         }
 
@@ -677,15 +1635,26 @@
         return { valid: valid, item: item, borrower: borrower, firstInvalidEl: firstInvalidEl };
       }
 
-      function setTableMessage(text) {
-        tableBody.innerHTML = "";
-        const tr = document.createElement("tr");
-        tr.className = "state-row";
-        const td = document.createElement("td");
-        td.colSpan = 5;
-        td.textContent = text;
-        tr.appendChild(td);
-        tableBody.appendChild(tr);
+      /* ---------------- Status & Formatting ---------------- */
+      function normalizeStatus(status) {
+        return String(status || "").trim();
+      }
+
+      function isReturnedStatus(status) {
+        const s = normalizeStatus(status).toLowerCase();
+        return s.includes("คืน") || s.includes("return") || s.includes("done") || s.includes("complete");
+      }
+
+      function isBorrowedStatus(status) {
+        const s = normalizeStatus(status).toLowerCase();
+        return s.includes("ยืม") || s.includes("borrow") || s.includes("pending") || s.includes("active");
+      }
+
+      function displayValue(val) {
+        if (val === null || val === undefined || val === "") {
+          return "-";
+        }
+        return String(val);
       }
 
       function formatDate(value) {
@@ -705,30 +1674,24 @@
         }).format(date);
       }
 
-      function getStatusToneClass(status) {
-        const s = String(status || "").trim().toLowerCase();
-        if (s.includes("คืน") || s.includes("return") || s.includes("done") || s.includes("complete")) {
-          return "status-ok";
+      function getItemIcon(itemName) {
+        const name = String(itemName || "").trim();
+        if (EQUIPMENT_ICONS[name]) {
+          return EQUIPMENT_ICONS[name];
         }
-        if (s.includes("เกิน") || s.includes("overdue") || s.includes("late") || s.includes("cancel")) {
-          return "status-late";
-        }
-        if (s.includes("ยืม") || s.includes("borrow") || s.includes("pending") || s.includes("active")) {
-          return "status-warn";
-        }
-        return "";
+        if (name.includes("บอล")) return "⚽";
+        if (name.includes("วอล")) return "🏐";
+        if (name.includes("เปตอง")) return "🥎";
+        if (name.includes("บาส")) return "🏀";
+        if (name.includes("แบด")) return "🏸";
+        if (name.includes("ปิงปอง")) return "🏓";
+        return "🎯";
       }
 
-      function getStatusSelectClass(status) {
-        const tone = getStatusToneClass(status);
-        return tone ? "status-select " + tone : "status-select";
-      }
-
-      function displayValue(val) {
-        if (val === null || val === undefined || val === "") {
-          return "-";
-        }
-        return String(val);
+      function getInitialChar(name) {
+        const clean = String(name || "").trim();
+        if (!clean || clean === "-") return "?";
+        return clean.charAt(0).toUpperCase();
       }
 
       async function parseResponseBody(response) {
@@ -759,29 +1722,260 @@
           }).format(new Date());
       }
 
-      async function updateBorrowStatus(rowId, newStatus, selectEl) {
-        const prevStatus = selectEl.dataset.prevStatus || "";
+      /* ---------------- Stats & Quick Borrowers ---------------- */
+      function animateCounter(el, key, targetVal) {
+        const startVal = statCounts[key] || 0;
+        statCounts[key] = targetVal;
+        if (startVal === targetVal) {
+          el.textContent = String(targetVal);
+          return;
+        }
+        const duration = 360;
+        const startTime = performance.now();
 
-        if (rowId === null || rowId === undefined || rowId === "") {
-          selectEl.value = prevStatus;
-          selectEl.className = getStatusSelectClass(prevStatus);
-          showError(
-            "อัปเดตสถานะไม่สำเร็จ",
-            "ไม่พบค่า ID ของรายการนี้ จึงไม่สามารถแก้ไขสถานะได้",
-            null
-          );
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = String(Math.round(startVal + (targetVal - startVal) * eased));
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function updateStats() {
+        const total = allRows.length;
+        let borrowed = 0;
+        let returned = 0;
+
+        allRows.forEach(function (row) {
+          if (isReturnedStatus(row.status)) {
+            returned += 1;
+          } else if (isBorrowedStatus(row.status)) {
+            borrowed += 1;
+          }
+        });
+
+        animateCounter(statTotal, "total", total);
+        animateCounter(statBorrowed, "borrowed", borrowed);
+        animateCounter(statReturned, "returned", returned);
+
+        const pct = total > 0 ? Math.round((returned / total) * 100) : 0;
+        returnProgressFill.style.width = pct + "%";
+        returnProgressPct.textContent = pct + "%";
+      }
+
+      function renderQuickBorrowers() {
+        const seen = new Set();
+        const names = [];
+        for (let i = 0; i < allRows.length && names.length < 5; i++) {
+          const name = String(allRows[i].borrower || "").trim();
+          if (name && !seen.has(name)) {
+            seen.add(name);
+            names.push(name);
+          }
+        }
+
+        quickBorrowersEl.innerHTML = "";
+        if (names.length === 0) {
+          quickBorrowersEl.hidden = true;
+          return;
+        }
+
+        const label = document.createElement("span");
+        label.className = "quick-label";
+        label.textContent = "ผู้ยืมล่าสุด:";
+        quickBorrowersEl.appendChild(label);
+
+        names.forEach(function (name) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quick-pill";
+          btn.textContent = name;
+          btn.addEventListener("click", function () {
+            inputBorrower.value = name;
+            clearFieldError(inputBorrower, errorBorrower);
+            inputBorrower.focus();
+          });
+          quickBorrowersEl.appendChild(btn);
+        });
+
+        quickBorrowersEl.hidden = false;
+      }
+
+      /* ---------------- Table States ---------------- */
+      function renderSkeletonRows() {
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < 4; i++) {
+          const tr = document.createElement("tr");
+          [55, 72, 68, 100, 75].forEach(function (w, idx) {
+            const td = document.createElement("td");
+            const sk = document.createElement("div");
+            sk.className = idx === 3 ? "skeleton-pill" : "skeleton-bar";
+            if (idx !== 3) {
+              sk.style.width = w + "%";
+            }
+            td.appendChild(sk);
+            tr.appendChild(td);
+          });
+          fragment.appendChild(tr);
+        }
+        tableBody.innerHTML = "";
+        tableBody.appendChild(fragment);
+      }
+
+      function renderEmptyState(titleText, subText, showResetFilter) {
+        tableBody.innerHTML = "";
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 5;
+
+        const box = document.createElement("div");
+        box.className = "empty-state";
+
+        const emoji = document.createElement("span");
+        emoji.className = "empty-emoji";
+        emoji.setAttribute("aria-hidden", "true");
+        emoji.textContent = showResetFilter ? "🔍" : "📭";
+
+        const title = document.createElement("p");
+        title.className = "empty-title";
+        title.textContent = titleText;
+
+        const sub = document.createElement("p");
+        sub.className = "empty-sub";
+        sub.textContent = subText;
+
+        box.appendChild(emoji);
+        box.appendChild(title);
+        box.appendChild(sub);
+
+        if (showResetFilter) {
+          const resetBtn = document.createElement("button");
+          resetBtn.type = "button";
+          resetBtn.className = "btn btn-ghost";
+          resetBtn.textContent = "ล้างตัวกรองทั้งหมด";
+          resetBtn.addEventListener("click", function () {
+            setActiveFilter("all");
+            searchQuery = "";
+            searchInput.value = "";
+            searchClear.hidden = true;
+            renderFilteredRows();
+          });
+          box.appendChild(resetBtn);
+        }
+
+        td.appendChild(box);
+        tr.appendChild(td);
+        tableBody.appendChild(tr);
+      }
+
+      function setActiveFilter(filterName) {
+        activeFilter = filterName;
+        filterButtons.forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.filter === filterName);
+        });
+      }
+
+      function getFilteredRows() {
+        const q = searchQuery.trim().toLowerCase();
+        return allRows.filter(function (row) {
+          if (activeFilter === "borrowed" && !isBorrowedStatus(row.status)) {
+            return false;
+          }
+          if (activeFilter === "returned" && !isReturnedStatus(row.status)) {
+            return false;
+          }
+          if (!q) {
+            return true;
+          }
+          const haystack = [row.id, row.item, row.borrower, row.status]
+            .map(function (v) { return String(v || "").toLowerCase(); })
+            .join(" ");
+          return haystack.indexOf(q) !== -1;
+        });
+      }
+
+      /* ---------------- Status Toggle & PATCH ---------------- */
+      function createStatusControl(row) {
+        const currentStatus = normalizeStatus(row.status);
+        const isBorrowed = currentStatus === STATUS_BORROWED || (!isReturnedStatus(currentStatus) && isBorrowedStatus(currentStatus));
+        const isReturned = currentStatus === STATUS_RETURNED || isReturnedStatus(currentStatus);
+        const isStandard = isBorrowed || isReturned;
+
+        const switchWrap = document.createElement("div");
+        switchWrap.className = "status-switch";
+        switchWrap.setAttribute(
+          "role",
+          "group"
+        );
+        switchWrap.setAttribute(
+          "aria-label",
+          "เปลี่ยนสถานะของ " + displayValue(row.item)
+        );
+
+        const btnBorrowed = document.createElement("button");
+        btnBorrowed.type = "button";
+        btnBorrowed.className = "status-opt" + (isBorrowed ? " active borrowed" : "");
+        btnBorrowed.textContent = "⏳ ยืมอยู่";
+        btnBorrowed.setAttribute("aria-pressed", isBorrowed ? "true" : "false");
+
+        const btnReturned = document.createElement("button");
+        btnReturned.type = "button";
+        btnReturned.className = "status-opt" + (isReturned ? " active returned" : "");
+        btnReturned.textContent = "✅ คืนแล้ว";
+        btnReturned.setAttribute("aria-pressed", isReturned ? "true" : "false");
+
+        function onSelectStatus(targetStatus, triggerBtn) {
+          if (
+            (targetStatus === STATUS_BORROWED && isBorrowed && currentStatus === STATUS_BORROWED) ||
+            (targetStatus === STATUS_RETURNED && isReturned && currentStatus === STATUS_RETURNED)
+          ) {
+            return;
+          }
+          updateBorrowStatus(row, targetStatus, [btnBorrowed, btnReturned], triggerBtn);
+        }
+
+        btnBorrowed.addEventListener("click", function () {
+          onSelectStatus(STATUS_BORROWED, btnBorrowed);
+        });
+
+        btnReturned.addEventListener("click", function () {
+          onSelectStatus(STATUS_RETURNED, btnReturned);
+        });
+
+        switchWrap.appendChild(btnBorrowed);
+        switchWrap.appendChild(btnReturned);
+
+        if (!isStandard && currentStatus) {
+          const wrap = document.createElement("div");
+          wrap.className = "legacy-status-wrap";
+          const legacyBadge = document.createElement("span");
+          legacyBadge.className = "legacy-badge";
+          legacyBadge.textContent = currentStatus;
+          wrap.appendChild(legacyBadge);
+          wrap.appendChild(switchWrap);
+          return wrap;
+        }
+
+        return switchWrap;
+      }
+
+      async function updateBorrowStatus(row, newStatus, buttons, triggerBtn) {
+        if (row.id === null || row.id === undefined || row.id === "") {
+          showError("อัปเดตสถานะไม่สำเร็จ", "ไม่พบค่า ID ของรายการนี้ จึงไม่สามารถแก้ไขสถานะได้", null);
           return;
         }
 
         hideError();
-        selectEl.disabled = true;
-        selectEl.setAttribute("aria-busy", "true");
+        buttons.forEach(function (b) { b.disabled = true; });
 
         const endpoint =
           REST_BASE_URL +
           encodeURIComponent(TABLE_NAME) +
           "?id=eq." +
-          encodeURIComponent(rowId);
+          encodeURIComponent(row.id);
 
         try {
           const response = await fetch(endpoint, {
@@ -798,8 +1992,6 @@
           const parsedBody = await parseResponseBody(response);
 
           if (!response.ok) {
-            selectEl.value = prevStatus;
-            selectEl.className = getStatusSelectClass(prevStatus);
             showError(
               "อัปเดตสถานะไม่สำเร็จ (HTTP " + response.status + ")",
               extractErrorMessage(parsedBody, response),
@@ -814,12 +2006,10 @@
           }
 
           if (Array.isArray(parsedBody) && parsedBody.length === 0) {
-            selectEl.value = prevStatus;
-            selectEl.className = getStatusSelectClass(prevStatus);
             showError(
               "อัปเดตสถานะไม่สำเร็จ",
               "เซิร์ฟเวอร์ไม่ได้อัปเดตข้อมูล (อาจติดนโยบาย RLS สำหรับการ UPDATE หรือไม่พบรายการ ID นี้)",
-              { url: endpoint, id: rowId, requestedStatus: newStatus, response: parsedBody }
+              { url: endpoint, id: row.id, requestedStatus: newStatus, response: parsedBody }
             );
             return;
           }
@@ -829,13 +2019,19 @@
               ? String(parsedBody[0].status)
               : newStatus;
 
-          selectEl.value = updatedStatus;
-          selectEl.dataset.prevStatus = updatedStatus;
-          selectEl.className = getStatusSelectClass(updatedStatus);
+          row.status = updatedStatus;
+          flashedRowId = row.id;
+          updateStats();
+          renderFilteredRows(false);
           updateLastUpdated();
+
+          if (isReturnedStatus(updatedStatus)) {
+            launchConfetti(triggerBtn);
+            showToast("เปลี่ยนสถานะเป็น \"คืนแล้ว\" เรียบร้อย", "success");
+          } else {
+            showToast("เปลี่ยนสถานะเป็น \"ยืมอยู่\" แล้ว", "info");
+          }
         } catch (err) {
-          selectEl.value = prevStatus;
-          selectEl.className = getStatusSelectClass(prevStatus);
           showError(
             "ไม่สามารถอัปเดตสถานะไปยังเซิร์ฟเวอร์ได้",
             err && err.message ? err.message : String(err),
@@ -846,74 +2042,75 @@
             }
           );
         } finally {
-          selectEl.disabled = false;
-          selectEl.removeAttribute("aria-busy");
+          buttons.forEach(function (b) { b.disabled = false; });
         }
       }
 
-      function createStatusControl(row) {
-        const currentStatus =
-          row.status === null || row.status === undefined ? "" : String(row.status).trim();
+      /* ---------------- Render Table ---------------- */
+      function renderFilteredRows(animateEntrance) {
+        const rows = getFilteredRows();
+        visibleCount.textContent =
+          "แสดง " + rows.length + " จากทั้งหมด " + allRows.length + " รายการ";
 
-        const select = document.createElement("select");
-        select.className = getStatusSelectClass(currentStatus);
-        select.setAttribute(
-          "aria-label",
-          "สถานะของ " + displayValue(row.item) + " (" + displayValue(row.borrower) + ")"
-        );
-
-        if (!currentStatus) {
-          const emptyOpt = document.createElement("option");
-          emptyOpt.value = "";
-          emptyOpt.textContent = "-";
-          emptyOpt.disabled = true;
-          select.appendChild(emptyOpt);
-        } else if (STATUS_OPTIONS.indexOf(currentStatus) === -1) {
-          const customOpt = document.createElement("option");
-          customOpt.value = currentStatus;
-          customOpt.textContent = currentStatus;
-          select.appendChild(customOpt);
+        if (allRows.length === 0) {
+          renderEmptyState(
+            "ยังไม่มีรายการยืม-คืน",
+            "เลือกอุปกรณ์และกรอกชื่อผู้ยืมด้านบนเพื่อเริ่มต้นบันทึก",
+            false
+          );
+          return;
         }
-
-        STATUS_OPTIONS.forEach(function (statusLabel) {
-          const opt = document.createElement("option");
-          opt.value = statusLabel;
-          opt.textContent = statusLabel;
-          select.appendChild(opt);
-        });
-
-        select.value = currentStatus;
-        select.dataset.prevStatus = select.value;
-
-        select.addEventListener("change", function () {
-          updateBorrowStatus(row.id, select.value, select);
-        });
-
-        return select;
-      }
-
-      function renderRows(rows) {
-        recordCount.textContent = rows.length + " รายการ";
 
         if (rows.length === 0) {
-          setTableMessage("ไม่พบข้อมูลในตาราง borrow");
+          renderEmptyState(
+            "ไม่พบรายการที่ตรงกับเงื่อนไข",
+            "ลองเปลี่ยนตัวกรองสถานะ หรือล้างคำค้นหา",
+            true
+          );
           return;
         }
 
         const fragment = document.createDocumentFragment();
 
-        rows.forEach(function (row) {
+        rows.forEach(function (row, idx) {
           const tr = document.createElement("tr");
+          if (animateEntrance) {
+            tr.className = "row-enter";
+            tr.style.animationDelay = Math.min(idx * 25, 220) + "ms";
+          }
+          if (flashedRowId !== null && String(row.id) === String(flashedRowId)) {
+            tr.classList.add("row-flash");
+          }
 
           const tdId = document.createElement("td");
           tdId.className = "cell-id";
-          tdId.textContent = displayValue(row.id);
+          tdId.textContent = "#" + displayValue(row.id);
 
           const tdItem = document.createElement("td");
-          tdItem.textContent = displayValue(row.item);
+          const itemWrap = document.createElement("div");
+          itemWrap.className = "item-cell";
+          const itemIcon = document.createElement("span");
+          itemIcon.className = "item-badge-icon";
+          itemIcon.setAttribute("aria-hidden", "true");
+          itemIcon.textContent = getItemIcon(row.item);
+          const itemName = document.createElement("span");
+          itemName.textContent = displayValue(row.item);
+          itemWrap.appendChild(itemIcon);
+          itemWrap.appendChild(itemName);
+          tdItem.appendChild(itemWrap);
 
           const tdBorrower = document.createElement("td");
-          tdBorrower.textContent = displayValue(row.borrower);
+          const borrowerWrap = document.createElement("div");
+          borrowerWrap.className = "borrower-cell";
+          const avatar = document.createElement("span");
+          avatar.className = "avatar-dot";
+          avatar.setAttribute("aria-hidden", "true");
+          avatar.textContent = getInitialChar(row.borrower);
+          const borrowerName = document.createElement("span");
+          borrowerName.textContent = displayValue(row.borrower);
+          borrowerWrap.appendChild(avatar);
+          borrowerWrap.appendChild(borrowerName);
+          tdBorrower.appendChild(borrowerWrap);
 
           const tdStatus = document.createElement("td");
           tdStatus.appendChild(createStatusControl(row));
@@ -931,15 +2128,18 @@
           fragment.appendChild(tr);
         });
 
+        flashedRowId = null;
         tableBody.innerHTML = "";
         tableBody.appendChild(fragment);
       }
 
+      /* ---------------- API Load & Submit ---------------- */
       async function loadBorrowList() {
         hideError();
         refreshBtn.disabled = true;
-        refreshBtn.textContent = "กำลังโหลด...";
-        setTableMessage("กำลังโหลดข้อมูล...");
+        refreshIcon.classList.add("icon-spin");
+        refreshLabel.textContent = "กำลังโหลด...";
+        renderSkeletonRows();
 
         const endpoint =
           REST_BASE_URL +
@@ -968,8 +2168,9 @@
                 response: parsedBody
               }
             );
-            recordCount.textContent = "0 รายการ";
-            setTableMessage("ไม่สามารถแสดงข้อมูลได้ โปรดตรวจสอบรายละเอียดข้อผิดพลาดด้านบน");
+            allRows = [];
+            updateStats();
+            renderEmptyState("ไม่สามารถแสดงข้อมูลได้", "โปรดตรวจสอบรายละเอียดข้อผิดพลาดด้านบน", false);
             return;
           }
 
@@ -979,12 +2180,16 @@
               "ระบบได้รับข้อมูลที่ไม่ใช่รายการอาร์เรย์จาก API",
               { url: endpoint, response: parsedBody }
             );
-            recordCount.textContent = "0 รายการ";
-            setTableMessage("รูปแบบข้อมูลไม่ถูกต้อง");
+            allRows = [];
+            updateStats();
+            renderEmptyState("รูปแบบข้อมูลไม่ถูกต้อง", "ข้อมูลจาก API ไม่ใช่อาร์เรย์", false);
             return;
           }
 
-          renderRows(parsedBody);
+          allRows = parsedBody;
+          updateStats();
+          renderQuickBorrowers();
+          renderFilteredRows(true);
           updateLastUpdated();
         } catch (err) {
           showError(
@@ -996,11 +2201,13 @@
               hint: "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต, การตั้งค่า CORS หรือนโยบาย RLS ของตาราง borrow"
             }
           );
-          recordCount.textContent = "0 รายการ";
-          setTableMessage("เกิดข้อผิดพลาดในการเชื่อมต่อ");
+          allRows = [];
+          updateStats();
+          renderEmptyState("เกิดข้อผิดพลาดในการเชื่อมต่อ", "กดปุ่มรีเฟรชเพื่อลองใหม่อีกครั้ง", false);
         } finally {
           refreshBtn.disabled = false;
-          refreshBtn.textContent = "รีเฟรชข้อมูล";
+          refreshIcon.classList.remove("icon-spin");
+          refreshLabel.textContent = "รีเฟรชข้อมูล";
         }
       }
 
@@ -1017,7 +2224,7 @@
 
         hideError();
         saveBtn.disabled = true;
-        saveBtn.textContent = "กำลังบันทึก...";
+        saveBtnLabel.textContent = "กำลังบันทึก...";
 
         const endpoint = REST_BASE_URL + encodeURIComponent(TABLE_NAME);
 
@@ -1033,7 +2240,7 @@
             body: JSON.stringify({
               item: check.item,
               borrower: check.borrower,
-              status: "ยืมอยู่"
+              status: STATUS_BORROWED
             })
           });
 
@@ -1053,11 +2260,19 @@
             return;
           }
 
+          const createdRow = Array.isArray(parsedBody) && parsedBody[0] ? parsedBody[0] : null;
+          if (createdRow && createdRow.id !== undefined) {
+            flashedRowId = createdRow.id;
+          }
+
           borrowForm.reset();
-          toggleCustomItemInput();
-          clearFieldError(inputItem, errorItem);
+          selectEquipmentChip("");
+          clearFieldError(equipGrid, errorItem);
           clearFieldError(inputItemCustom, errorItem);
           clearFieldError(inputBorrower, errorBorrower);
+
+          launchConfetti(saveBtn);
+          showToast("บันทึกการยืม \"" + check.item + "\" เรียบร้อย", "success");
           await loadBorrowList();
         } catch (err) {
           showError(
@@ -1071,10 +2286,11 @@
           );
         } finally {
           saveBtn.disabled = false;
-          saveBtn.textContent = "บันทึก";
+          saveBtnLabel.textContent = "บันทึกการยืม";
         }
       }
 
+      /* ---------------- Event Listeners ---------------- */
       window.addEventListener("error", function (event) {
         showError(
           "เกิดข้อผิดพลาดของสคริปต์ (Runtime Error)",
@@ -1096,18 +2312,20 @@
         );
       });
 
+      themeBtn.addEventListener("click", toggleTheme);
       errorClose.addEventListener("click", hideError);
       refreshBtn.addEventListener("click", loadBorrowList);
       borrowForm.addEventListener("submit", handleBorrowSubmit);
 
-      inputItem.addEventListener("change", function () {
-        toggleCustomItemInput();
-        if (inputItem.value === OTHER_ITEM_VALUE) {
-          clearFieldError(inputItem, errorItem);
-          inputItemCustom.focus();
-        } else if (inputItem.value.trim()) {
-          clearFieldError(inputItem, errorItem);
-        }
+      equipChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          const val = chip.dataset.value || "";
+          selectEquipmentChip(val);
+          clearFieldError(equipGrid, errorItem);
+          if (val === OTHER_ITEM_VALUE) {
+            inputItemCustom.focus();
+          }
+        });
       });
 
       inputItemCustom.addEventListener("input", function () {
@@ -1122,8 +2340,48 @@
         }
       });
 
-      toggleCustomItemInput();
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setActiveFilter(btn.dataset.filter || "all");
+          renderFilteredRows(true);
+        });
+      });
 
+      searchInput.addEventListener("input", function () {
+        searchQuery = searchInput.value;
+        searchClear.hidden = !searchQuery;
+        renderFilteredRows(false);
+      });
+
+      searchClear.addEventListener("click", function () {
+        searchQuery = "";
+        searchInput.value = "";
+        searchClear.hidden = true;
+        searchInput.focus();
+        renderFilteredRows(false);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        const tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : "";
+        const isTyping = tag === "input" || tag === "textarea" || tag === "select";
+
+        if (event.key === "/" && !isTyping) {
+          event.preventDefault();
+          searchInput.focus();
+        } else if (event.key === "Escape") {
+          if (errorPanel.classList.contains("visible")) {
+            hideError();
+          } else if (document.activeElement === searchInput && searchInput.value) {
+            searchQuery = "";
+            searchInput.value = "";
+            searchClear.hidden = true;
+            renderFilteredRows(false);
+          }
+        }
+      });
+
+      initTheme();
+      selectEquipmentChip("");
       loadBorrowList();
     })();
   </script>
