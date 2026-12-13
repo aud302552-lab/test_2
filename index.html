@@ -178,444 +178,60 @@
       overflow-y: auto;
     }
 
-    /* การ์ดตาราง */
-    .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-      width: 100%;
-      overflow: hidden;
+    /* ฟอร์มเพิ่มรายการยืม */
+    .form-card {
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-
-    thead th {
-      background-color: #f8fafc;
-      color: var(--muted);
-      font-size: 0.82rem;
+    .form-title {
+      margin: 0 0 12px 0;
+      font-size: 1rem;
       font-weight: 700;
-      text-align: left;
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
+      color: var(--text);
     }
 
-    tbody td {
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
-      vertical-align: top;
-      overflow-wrap: anywhere;
-      word-break: break-word;
+    .borrow-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: start;
     }
 
-    tbody tr:last-child td {
-      border-bottom: none;
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
-    tbody tr:hover {
-      background-color: #f8fafc;
-    }
-
-    /* สัดส่วนคอลัมน์ให้พอดีจอ iPad ทั้งแนวตั้ง (768px) และแนวนอน (1024px) โดยไม่ล้นจอ */
-    col.col-id {
-      width: 11%;
-    }
-    col.col-item {
-      width: 28%;
-    }
-    col.col-borrower {
-      width: 23%;
-    }
-    col.col-status {
-      width: 16%;
-    }
-    col.col-created {
-      width: 22%;
-    }
-
-    .cell-id {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      color: var(--muted);
+    .form-label {
       font-size: 0.85rem;
-    }
-
-    .cell-date {
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .status-badge {
-      display: inline-block;
-      max-width: 100%;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.8rem;
       font-weight: 600;
-      line-height: 1.3;
-      background-color: var(--neutral-bg);
-      color: var(--neutral-text);
-      overflow-wrap: anywhere;
+      color: var(--text);
+      margin-bottom: 6px;
     }
 
-    .status-ok {
-      background-color: var(--ok-bg);
-      color: var(--ok-text);
-    }
-
-    .status-warn {
-      background-color: var(--warn-bg);
-      color: var(--warn-text);
-    }
-
-    .status-late {
-      background-color: var(--late-bg);
-      color: var(--late-text);
-    }
-
-    .state-row td {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--muted);
+    .form-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background-color: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .footer-meta {
-      margin-top: 10px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: right;
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    /* ปรับสำหรับหน้าจอขนาดเล็กกว่า iPad (มือถือ) */
-    @media (max-width: 640px) {
-      .container {
-        padding: 12px;
-      }
-
-      h1 {
-        font-size: 1.15rem;
-      }
-
-      thead th,
-      tbody td {
-        padding: 10px 8px;
-        font-size: 0.84rem;
-      }
+    .form-input.input-invalid {
+      border-color: #dc2626;
+      background-color: #fffafa;
     }
-  </style>
-</head>
-<body>
-  <main class="container">
-    <header class="header">
-      <div class="title-group">
-        <h1>รายการยืม-คืน</h1>
-        <span id="record-count" class="count-badge">0 รายการ</span>
-      </div>
-      <div class="actions">
-        <button id="refresh-btn" class="btn" type="button">รีเฟรชข้อมูล</button>
-      </div>
-    </header>
 
-    <section id="error-panel" class="error-panel" role="alert" aria-live="assertive">
-      <div class="error-header">
-        <p id="error-title" class="error-title">เกิดข้อผิดพลาดในการโหลดข้อมูล</p>
-        <button id="error-close" class="error-close" type="button">ปิด</button>
-      </div>
-      <p id="error-message" class="error-message"></p>
-      <pre id="error-detail" class="error-detail"></pre>
-    </section>
-
-    <section class="card" aria-label="ตารางข้อมูลการยืม">
-      <div class="table-wrap">
-        <table>
-          <colgroup>
-            <col class="col-id" />
-            <col class="col-item" />
-            <col class="col-borrower" />
-            <col class="col-status" />
-            <col class="col-created" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th scope="col">ID</th>
-              <th scope="col">รายการ (item)</th>
-              <th scope="col">ผู้ยืม (borrower)</th>
-              <th scope="col">สถานะ (status)</th>
-              <th scope="col">วันที่สร้าง (created_at)</th>
-            </tr>
-          </thead>
-          <tbody id="table-body">
-            <tr class="state-row">
-              <td colspan="5">กำลังโหลดข้อมูล...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <div id="last-updated" class="footer-meta"></div>
-  </main>
-
-  <script>
-    (function () {
-      const REST_BASE_URL = "https://khipjhqsljuovytmjsps.supabase.co/rest/v1/";
-      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JZTIcWGJyOWfRlpKwd28XQ_K7ONZzeZ";
-      const TABLE_NAME = "borrow";
-
-      const tableBody = document.getElementById("table-body");
-      const recordCount = document.getElementById("record-count");
-      const refreshBtn = document.getElementById("refresh-btn");
-      const lastUpdated = document.getElementById("last-updated");
-
-      const errorPanel = document.getElementById("error-panel");
-      const errorTitle = document.getElementById("error-title");
-      const errorMessage = document.getElementById("error-message");
-      const errorDetail = document.getElementById("error-detail");
-      const errorClose = document.getElementById("error-close");
-
-      function showError(title, message, detailObj) {
-        errorTitle.textContent = title || "เกิดข้อผิดพลาด";
-        errorMessage.textContent = message || "ไม่สามารถดึงข้อมูลจากเซิร์ฟเวอร์ได้";
-
-        if (detailObj) {
-          errorDetail.style.display = "block";
-          errorDetail.textContent =
-            typeof detailObj === "string"
-              ? detailObj
-              : JSON.stringify(detailObj, null, 2);
-        } else {
-          errorDetail.style.display = "none";
-          errorDetail.textContent = "";
-        }
-
-        errorPanel.classList.add("visible");
-      }
-
-      function hideError() {
-        errorPanel.classList.remove("visible");
-        errorMessage.textContent = "";
-        errorDetail.textContent = "";
-      }
-
-      function setTableMessage(text) {
-        tableBody.innerHTML = "";
-        const tr = document.createElement("tr");
-        tr.className = "state-row";
-        const td = document.createElement("td");
-        td.colSpan = 5;
-        td.textContent = text;
-        tr.appendChild(td);
-        tableBody.appendChild(tr);
-      }
-
-      function formatDate(value) {
-        if (value === null || value === undefined || value === "") {
-          return "-";
-        }
-        const date = new Date(value);
-        if (Number.isNaN(date.getTime())) {
-          return String(value);
-        }
-        return new Intl.DateTimeFormat("th-TH", {
-          year: "numeric",
-          month: "short",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit"
-        }).format(date);
-      }
-
-      function getStatusClass(status) {
-        const s = String(status || "").trim().toLowerCase();
-        if (s.includes("คืน") || s.includes("return") || s.includes("done") || s.includes("complete")) {
-          return "status-badge status-ok";
-        }
-        if (s.includes("เกิน") || s.includes("overdue") || s.includes("late") || s.includes("cancel")) {
-          return "status-badge status-late";
-        }
-        if (s.includes("ยืม") || s.includes("borrow") || s.includes("pending") || s.includes("active")) {
-          return "status-badge status-warn";
-        }
-        return "status-badge";
-      }
-
-      function displayValue(val) {
-        if (val === null || val === undefined || val === "") {
-          return "-";
-        }
-        return String(val);
-      }
-
-      function renderRows(rows) {
-        recordCount.textContent = rows.length + " รายการ";
-
-        if (rows.length === 0) {
-          setTableMessage("ไม่พบข้อมูลในตาราง borrow");
-          return;
-        }
-
-        const fragment = document.createDocumentFragment();
-
-        rows.forEach(function (row) {
-          const tr = document.createElement("tr");
-
-          const tdId = document.createElement("td");
-          tdId.className = "cell-id";
-          tdId.textContent = displayValue(row.id);
-
-          const tdItem = document.createElement("td");
-          tdItem.textContent = displayValue(row.item);
-
-          const tdBorrower = document.createElement("td");
-          tdBorrower.textContent = displayValue(row.borrower);
-
-          const tdStatus = document.createElement("td");
-          const badge = document.createElement("span");
-          badge.className = getStatusClass(row.status);
-          badge.textContent = displayValue(row.status);
-          tdStatus.appendChild(badge);
-
-          const tdCreated = document.createElement("td");
-          tdCreated.className = "cell-date";
-          tdCreated.textContent = formatDate(row.created_at);
-
-          tr.appendChild(tdId);
-          tr.appendChild(tdItem);
-          tr.appendChild(tdBorrower);
-          tr.appendChild(tdStatus);
-          tr.appendChild(tdCreated);
-
-          fragment.appendChild(tr);
-        });
-
-        tableBody.innerHTML = "";
-        tableBody.appendChild(fragment);
-      }
-
-      async function loadBorrowList() {
-        hideError();
-        refreshBtn.disabled = true;
-        refreshBtn.textContent = "กำลังโหลด...";
-        setTableMessage("กำลังโหลดข้อมูล...");
-
-        const endpoint =
-          REST_BASE_URL +
-          encodeURIComponent(TABLE_NAME) +
-          "?select=id,item,borrower,status,created_at&order=created_at.desc";
-
-        try {
-          const response = await fetch(endpoint, {
-            method: "GET",
-            headers: {
-              "apikey": SUPABASE_PUBLISHABLE_KEY,
-              "Accept": "application/json"
-            }
-          });
-
-          const rawText = await response.text();
-          let parsedBody = null;
-
-          try {
-            parsedBody = rawText ? JSON.parse(rawText) : null;
-          } catch (_) {
-            parsedBody = rawText;
-          }
-
-          if (!response.ok) {
-            const serverMsg =
-              parsedBody && typeof parsedBody === "object" && parsedBody.message
-                ? parsedBody.message
-                : "HTTP " + response.status + " " + response.statusText;
-
-            showError(
-              "โหลดข้อมูลไม่สำเร็จ (HTTP " + response.status + ")",
-              serverMsg,
-              {
-                status: response.status,
-                statusText: response.statusText,
-                url: endpoint,
-                response: parsedBody
-              }
-            );
-            recordCount.textContent = "0 รายการ";
-            setTableMessage("ไม่สามารถแสดงข้อมูลได้ โปรดตรวจสอบรายละเอียดข้อผิดพลาดด้านบน");
-            return;
-          }
-
-          if (!Array.isArray(parsedBody)) {
-            showError(
-              "รูปแบบข้อมูลไม่ถูกต้อง",
-              "ระบบได้รับข้อมูลที่ไม่ใช่รายการอาร์เรย์จาก API",
-              { url: endpoint, response: parsedBody }
-            );
-            recordCount.textContent = "0 รายการ";
-            setTableMessage("รูปแบบข้อมูลไม่ถูกต้อง");
-            return;
-          }
-
-          renderRows(parsedBody);
-          lastUpdated.textContent =
-            "อัปเดตล่าสุด: " +
-            new Intl.DateTimeFormat("th-TH", {
-              dateStyle: "medium",
-              timeStyle: "medium"
-            }).format(new Date());
-        } catch (err) {
-          showError(
-            "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้",
-            err && err.message ? err.message : String(err),
-            {
-              errorName: err && err.name ? err.name : "Error",
-              url: endpoint,
-              hint: "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต, การตั้งค่า CORS หรือนโยบาย RLS ของตาราง borrow"
-            }
-          );
-          recordCount.textContent = "0 รายการ";
-          setTableMessage("เกิดข้อผิดพลาดในการเชื่อมต่อ");
-        } finally {
-          refreshBtn.disabled = false;
-          refreshBtn.textContent = "รีเฟรชข้อมูล";
-        }
-      }
-
-      window.addEventListener("error", function (event) {
-        showError(
-          "เกิดข้อผิดพลาดของสคริปต์ (Runtime Error)",
-          event.message || "Unexpected error",
-          {
-            source: event.filename,
-            line: event.lineno,
-            column: event.colno
-          }
-        );
-      });
-
-      window.addEventListener("unhandledrejection", function (event) {
-        const reason = event.reason;
-        showError(
-          "เกิดข้อผิดพลาดที่ไม่ได้จัดการ (Unhandled Promise Rejection)",
-          reason && reason.message ? reason.message : String(reason),
-          reason && reason.stack ? reason.stack : null
-        );
-      });
-
-      errorClose.addEventListener("click", hideError);
-      refreshBtn.addEventListener("click", loadBorrowList);
-
-      loadBorrowList();
-    })();
-  </script>
-</body>
-</html>
+    .form-input.
