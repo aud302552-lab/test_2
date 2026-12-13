@@ -9,75 +9,87 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f1f5fb;
-      --bg-mesh-1: rgba(59, 130, 246, 0.14);
-      --bg-mesh-2: rgba(16, 185, 129, 0.12);
-      --bg-mesh-3: rgba(245, 158, 11, 0.1);
-      --surface: rgba(255, 255, 255, 0.86);
+      --bg: #f2f4f8;
+      --bg-mesh-1: rgba(0, 122, 255, 0.13);
+      --bg-mesh-2: rgba(52, 199, 89, 0.11);
+      --bg-mesh-3: rgba(175, 82, 222, 0.09);
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-elevated: rgba(255, 255, 255, 0.92);
       --surface-solid: #ffffff;
-      --surface-muted: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: rgba(148, 163, 184, 0.28);
-      --border-strong: rgba(148, 163, 184, 0.45);
-      --primary: #2563eb;
-      --primary-2: #4f46e5;
-      --primary-hover: #1d4ed8;
-      --primary-soft: rgba(37, 99, 235, 0.1);
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
-      --danger-text: #991b1b;
-      --ok: #10b981;
-      --ok-bg: #d1fae5;
-      --ok-text: #065f46;
-      --warn: #f59e0b;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
-      --late-bg: #fee2e2;
-      --late-text: #991b1b;
-      --neutral-bg: #f1f5f9;
-      --neutral-text: #334155;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.1), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
-      --shadow-glow: 0 8px 24px -4px rgba(37, 99, 235, 0.35);
-      --skeleton-base: #e2e8f0;
-      --skeleton-shine: #f8fafc;
+      --surface-muted: rgba(242, 244, 248, 0.85);
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --specular: rgba(255, 255, 255, 0.85);
+      --primary: #007aff;
+      --primary-2: #5856d6;
+      --primary-hover: #0062cc;
+      --primary-soft: rgba(0, 122, 255, 0.11);
+      --danger: #ff3b30;
+      --danger-bg: rgba(255, 59, 48, 0.1);
+      --danger-border: rgba(255, 59, 48, 0.28);
+      --danger-text: #c9251d;
+      --ok: #34c759;
+      --ok-bg: rgba(52, 199, 89, 0.16);
+      --ok-text: #167936;
+      --warn: #ff9f0a;
+      --warn-bg: rgba(255, 159, 10, 0.18);
+      --warn-text: #9c5700;
+      --late-bg: rgba(255, 59, 48, 0.14);
+      --late-text: #c9251d;
+      --neutral-bg: rgba(118, 118, 128, 0.12);
+      --neutral-text: #3a3a3c;
+      --seg-bg: rgba(118, 118, 128, 0.12);
+      --seg-thumb: #ffffff;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.12), 0 4px 12px -4px rgba(0, 0, 0, 0.05);
+      --shadow-glow: 0 8px 22px -6px rgba(0, 122, 255, 0.42);
+      --skeleton-base: rgba(142, 142, 147, 0.16);
+      --skeleton-shine: rgba(255, 255, 255, 0.65);
+      --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
     }
 
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --bg-mesh-1: rgba(59, 130, 246, 0.18);
-      --bg-mesh-2: rgba(16, 185, 129, 0.13);
-      --bg-mesh-3: rgba(139, 92, 246, 0.14);
-      --surface: rgba(15, 23, 42, 0.84);
-      --surface-solid: #111c33;
-      --surface-muted: #17233b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.18);
-      --border-strong: rgba(148, 163, 184, 0.32);
-      --primary: #3b82f6;
-      --primary-2: #6366f1;
-      --primary-hover: #2563eb;
-      --primary-soft: rgba(59, 130, 246, 0.18);
-      --danger-bg: rgba(127, 29, 29, 0.35);
-      --danger-border: rgba(248, 113, 113, 0.35);
-      --danger-text: #fecaca;
-      --ok: #34d399;
-      --ok-bg: rgba(16, 185, 129, 0.18);
-      --ok-text: #6ee7b7;
-      --warn: #fbbf24;
-      --warn-bg: rgba(245, 158, 11, 0.18);
-      --warn-text: #fcd34d;
-      --late-bg: rgba(239, 68, 68, 0.2);
-      --late-text: #fca5a5;
-      --neutral-bg: #1e293b;
-      --neutral-text: #cbd5e1;
+      --bg: #0c0d10;
+      --bg-mesh-1: rgba(10, 132, 255, 0.18);
+      --bg-mesh-2: rgba(48, 209, 88, 0.12);
+      --bg-mesh-3: rgba(191, 90, 242, 0.14);
+      --surface: rgba(28, 28, 32, 0.78);
+      --surface-elevated: rgba(38, 38, 43, 0.9);
+      --surface-solid: #1c1c1e;
+      --surface-muted: rgba(44, 44, 46, 0.65);
+      --text: #f5f5f7;
+      --muted: #98989d;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --specular: rgba(255, 255, 255, 0.1);
+      --primary: #0a84ff;
+      --primary-2: #5e5ce6;
+      --primary-hover: #409cff;
+      --primary-soft: rgba(10, 132, 255, 0.18);
+      --danger: #ff453a;
+      --danger-bg: rgba(255, 69, 58, 0.16);
+      --danger-border: rgba(255, 69, 58, 0.34);
+      --danger-text: #ff8a80;
+      --ok: #30d158;
+      --ok-bg: rgba(48, 209, 88, 0.2);
+      --ok-text: #6ee787;
+      --warn: #ff9f0a;
+      --warn-bg: rgba(255, 159, 10, 0.2);
+      --warn-text: #ffd06b;
+      --late-bg: rgba(255, 69, 58, 0.2);
+      --late-text: #ff8a80;
+      --neutral-bg: rgba(118, 118, 128, 0.24);
+      --neutral-text: #e5e5ea;
+      --seg-bg: rgba(118, 118, 128, 0.24);
+      --seg-thumb: #3a3a3c;
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 16px 36px -8px rgba(0, 0, 0, 0.45);
-      --shadow-glow: 0 8px 26px -4px rgba(59, 130, 246, 0.4);
-      --skeleton-base: #1e293b;
-      --skeleton-shine: #2a3952;
+      --shadow-md: 0 18px 42px -12px rgba(0, 0, 0, 0.55);
+      --shadow-glow: 0 10px 26px -6px rgba(10, 132, 255, 0.45);
+      --skeleton-base: rgba(142, 142, 147, 0.18);
+      --skeleton-shine: rgba(255, 255, 255, 0.08);
     }
 
     *,
@@ -95,30 +107,67 @@
       overflow-x: hidden;
       background-color: var(--bg);
       color: var(--text);
-      font-family: "Plus Jakarta Sans", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Noto Sans Thai", "Segoe UI", sans-serif;
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       -webkit-text-size-adjust: 100%;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.35s var(--ease-apple), color 0.35s var(--ease-apple);
     }
 
-    /* พื้นหลัง Mesh Gradient นุ่มนวล */
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .icon svg {
+      display: block;
+    }
+
+    /* พื้นหลัง macOS Vibrancy Mesh */
     .bg-backdrop {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(600px circle at 10% 8%, var(--bg-mesh-1), transparent 60%),
-        radial-gradient(520px circle at 90% 15%, var(--bg-mesh-2), transparent 55%),
-        radial-gradient(560px circle at 50% 95%, var(--bg-mesh-3), transparent 60%);
+        radial-gradient(750px circle at 8% 6%, var(--bg-mesh-1), transparent 58%),
+        radial-gradient(680px circle at 92% 12%, var(--bg-mesh-2), transparent 54%),
+        radial-gradient(720px circle at 52% 96%, var(--bg-mesh-3), transparent 58%);
+      transition: opacity 0.4s var(--ease-apple);
     }
 
+    /* เต็มความกว้างหน้าจอโน้ตบุ๊ก ไม่มีช่องว่างด้านข้างเหลือทิ้ง */
     .container {
       width: 100%;
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 20px 18px 40px;
+      max-width: none;
+      margin: 0;
+      padding: 16px 20px 28px;
     }
+
+    /* macOS Sheet Entrance */
+    @keyframes macWindowIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.988);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .mac-reveal {
+      animation: macWindowIn 0.55s var(--ease-apple) both;
+    }
+
+    .mac-delay-1 { animation-delay: 40ms; }
+    .mac-delay-2 { animation-delay: 90ms; }
+    .mac-delay-3 { animation-delay: 140ms; }
+    .mac-delay-4 { animation-delay: 190ms; }
 
     /* Header */
     .header {
@@ -127,7 +176,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow-sm);
     }
 
     .brand {
@@ -138,22 +194,20 @@
     }
 
     .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
-      font-size: 1.45rem;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      background: linear-gradient(145deg, var(--primary), var(--primary-2));
       color: #ffffff;
-      box-shadow: var(--shadow-glow);
+      box-shadow: var(--shadow-glow), inset 0 1px 1px rgba(255, 255, 255, 0.45);
       flex-shrink: 0;
-      animation: floatGentle 4s ease-in-out infinite;
+      transition: transform 0.35s var(--ease-spring);
     }
 
-    @keyframes floatGentle {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
+    .brand:hover .brand-icon {
+      transform: scale(1.06) rotate(-3deg);
     }
 
     .brand-text {
@@ -164,18 +218,15 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.4rem;
+      font-size: 1.32rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, var(--text) 30%, var(--primary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      letter-spacing: -0.025em;
+      color: var(--text);
     }
 
     .live-pill {
@@ -186,7 +237,7 @@
       border-radius: 999px;
       background: var(--ok-bg);
       color: var(--ok-text);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
     }
 
@@ -195,19 +246,19 @@
       height: 7px;
       border-radius: 50%;
       background: var(--ok);
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
-      animation: pulseRing 2s infinite;
+      box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.6);
+      animation: pulseRing 2.2s infinite;
     }
 
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 199, 89, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); }
     }
 
     .subtitle {
-      margin: 2px 0 0;
-      font-size: 0.84rem;
+      margin: 1px 0 0;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
@@ -223,39 +274,39 @@
       border-radius: 11px;
       padding: 9px 15px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0)), linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #ffffff;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.15s ease, filter 0.15s ease;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.25s var(--ease-apple), filter 0.2s ease, opacity 0.2s ease;
     }
 
     .btn:hover:not(:disabled) {
-      transform: translateY(-1px);
+      transform: translateY(-1.5px);
       box-shadow: var(--shadow-glow);
-      filter: brightness(1.05);
+      filter: brightness(1.06);
     }
 
     .btn:active:not(:disabled) {
-      transform: translateY(0) scale(0.98);
+      transform: scale(0.96);
     }
 
     .btn:disabled {
-      opacity: 0.65;
+      opacity: 0.62;
       cursor: not-allowed;
     }
 
     .btn-ghost {
-      background: var(--surface);
+      background: var(--surface-elevated);
       color: var(--text);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow-sm);
     }
 
     .btn-ghost:hover:not(:disabled) {
@@ -265,32 +316,32 @@
     }
 
     .icon-spin {
-      animation: spin 0.85s linear infinite;
+      animation: spin 0.8s linear infinite;
     }
 
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
 
-    /* การ์ดกระจก (Glass Card) */
+    /* macOS Frosted Glass Card */
     .card {
       background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: var(--shadow-md);
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow-md);
       width: 100%;
       overflow: hidden;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+      transition: background-color 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple);
     }
 
-    /* แถบสถิติแบบคลิกกรองได้ */
-    .stats-grid {
+    /* แถวสถิติ + Progress แบบ Bento เต็มความกว้าง */
+    .bento-top {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(220px, 1.15fr);
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .stat-card {
@@ -300,38 +351,44 @@
       cursor: pointer;
       position: relative;
       background: var(--surface);
-      backdrop-filter: blur(14px);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       color: var(--text);
       font-family: inherit;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.32s var(--ease-spring), box-shadow 0.28s var(--ease-apple), border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+      transform: translateY(-2.5px);
+      background: var(--surface-elevated);
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow-md);
+    }
+
+    .stat-card:active {
+      transform: scale(0.98);
     }
 
     .stat-card.active {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow-md);
+      box-shadow: inset 0 1px 0 var(--specular), 0 0 0 3px var(--primary-soft), var(--shadow-md);
     }
 
     .stat-card[data-filter="borrowed"].active {
       border-color: var(--warn);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18), var(--shadow-md);
+      box-shadow: inset 0 1px 0 var(--specular), 0 0 0 3px rgba(255, 159, 10, 0.2), var(--shadow-md);
     }
 
     .stat-card[data-filter="returned"].active {
       border-color: var(--ok);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18), var(--shadow-md);
+      box-shadow: inset 0 1px 0 var(--specular), 0 0 0 3px rgba(52, 199, 89, 0.2), var(--shadow-md);
     }
 
     .stat-meta {
@@ -339,17 +396,18 @@
     }
 
     .stat-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--muted);
       margin-bottom: 2px;
     }
 
     .stat-value {
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
     }
 
     .stat-icon {
@@ -358,8 +416,12 @@
       border-radius: 12px;
       display: grid;
       place-items: center;
-      font-size: 1.25rem;
       flex-shrink: 0;
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .stat-card:hover .stat-icon {
+      transform: scale(1.08);
     }
 
     .stat-icon.all {
@@ -377,26 +439,39 @@
       color: var(--ok-text);
     }
 
-    /* Progress bar ความคืบหน้าการคืน */
-    .progress-wrap {
-      margin-bottom: 16px;
-      padding: 12px 16px;
-      border-radius: 14px;
+    /* Progress Bento Card */
+    .progress-card {
+      padding: 14px 16px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .progress-head {
       display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .progress-label {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--muted);
-      white-space: nowrap;
+    }
+
+    .progress-pct {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ok-text);
+      font-variant-numeric: tabular-nums;
     }
 
     .progress-track {
-      flex: 1;
-      height: 9px;
+      width: 100%;
+      height: 8px;
       background: var(--neutral-bg);
       border-radius: 999px;
       overflow: hidden;
@@ -407,34 +482,21 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--primary), var(--ok));
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .progress-pct {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--ok-text);
-      min-width: 44px;
-      text-align: right;
+      transition: width 0.65s var(--ease-apple);
     }
 
     /* แผงแสดง Error บนหน้าจอ */
     .error-panel {
       display: none;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding: 14px 16px;
       background-color: var(--danger-bg);
       border: 1px solid var(--danger-border);
-      border-left: 4px solid #ef4444;
+      border-left: 4px solid var(--danger);
       border-radius: 14px;
       color: var(--danger-text);
       width: 100%;
-      animation: slideDown 0.22s ease;
-    }
-
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
+      animation: macWindowIn 0.28s var(--ease-apple);
     }
 
     .error-panel.visible {
@@ -451,8 +513,11 @@
 
     .error-title {
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .error-close {
@@ -461,6 +526,7 @@
       color: var(--danger-text);
       border-radius: 8px;
       padding: 3px 10px;
+      font-family: inherit;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
@@ -468,7 +534,7 @@
 
     .error-message {
       margin: 0 0 8px 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       word-break: break-word;
     }
 
@@ -479,7 +545,7 @@
       border: 1px solid var(--danger-border);
       border-radius: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--danger-text);
       white-space: pre-wrap;
       word-break: break-word;
@@ -489,8 +555,8 @@
 
     /* ฟอร์มเพิ่มรายการยืม */
     .form-card {
-      margin-bottom: 16px;
-      padding: 18px;
+      margin-bottom: 14px;
+      padding: 16px 18px;
     }
 
     .form-head {
@@ -499,17 +565,27 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .form-title {
       margin: 0;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--text);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .form-title-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
     }
 
     .form-hint {
@@ -517,48 +593,77 @@
       color: var(--muted);
     }
 
-    /* ปุ่มเลือกอุปกรณ์แบบการ์ดจิ๋ว (Equipment Chips) */
+    /* ปุ่มเลือกอุปกรณ์แบบ macOS Tactile Pills */
     .equip-grid {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
     }
 
     .equip-chip {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
       color: var(--text);
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 8px 13px;
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      gap: 8px;
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow-sm);
+      transition: transform 0.34s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.25s var(--ease-apple), color 0.2s ease;
     }
 
     .equip-chip:hover {
-      transform: translateY(-2px);
+      transform: translateY(-2.5px) scale(1.02);
       border-color: var(--primary);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
+    }
+
+    .equip-chip:active {
+      transform: scale(0.95);
     }
 
     .equip-chip.selected {
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #ffffff;
       border-color: transparent;
-      box-shadow: var(--shadow-glow);
-      transform: scale(1.03);
+      box-shadow: var(--shadow-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transform: translateY(-1px) scale(1.03);
     }
 
-    .equip-chip .chip-emoji {
-      font-size: 1.05rem;
-      line-height: 1;
+    .equip-chip .chip-icon {
+      color: var(--primary);
+      transition: transform 0.3s var(--ease-spring), color 0.2s ease;
+    }
+
+    .equip-chip.selected .chip-icon {
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    /* macOS Accordion สำหรับช่องกรอกอื่นๆ */
+    .custom-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.34s var(--ease-apple), opacity 0.26s ease, margin-top 0.34s var(--ease-apple);
+      margin-top: 0;
+    }
+
+    .custom-collapse.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 10px;
+    }
+
+    .custom-collapse-inner {
+      overflow: hidden;
+      padding: 2px;
     }
 
     .borrow-form-row {
@@ -576,7 +681,7 @@
     }
 
     .form-label {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 6px;
@@ -593,40 +698,35 @@
       font-size: 0.92rem;
       color: var(--text);
       background-color: var(--surface-solid);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
-    }
-
-    .custom-item-input {
-      margin-top: 8px;
-      animation: slideDown 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.25s var(--ease-apple), background-color 0.2s ease;
     }
 
     .form-input:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
+      box-shadow: 0 0 0 3.5px var(--primary-soft);
     }
 
     .form-input.invalid {
-      border-color: #ef4444;
+      border-color: var(--danger);
       background-color: var(--danger-bg);
     }
 
     .form-input.invalid:focus {
-      border-color: #ef4444;
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3.5px rgba(255, 59, 48, 0.2);
     }
 
     .equip-grid.invalid .equip-chip {
-      border-color: rgba(239, 68, 68, 0.6);
+      border-color: rgba(255, 59, 48, 0.55);
     }
 
     .field-error {
       display: none;
       margin-top: 6px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
-      color: #ef4444;
+      color: var(--danger);
       line-height: 1.35;
     }
 
@@ -634,7 +734,7 @@
       display: block;
     }
 
-    /* ปุ่มผู้ยืมล่าสุด (Quick-Fill Pills) */
+    /* ผู้ยืมล่าสุด */
     .quick-borrowers {
       display: flex;
       flex-wrap: wrap;
@@ -651,8 +751,8 @@
 
     .quick-pill {
       appearance: none;
-      border: 1px dashed var(--border-strong);
-      background: var(--surface-muted);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
       color: var(--text);
       border-radius: 999px;
       padding: 3px 10px;
@@ -660,7 +760,7 @@
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.25s var(--ease-spring), color 0.18s ease;
     }
 
     .quick-pill:hover {
@@ -668,6 +768,10 @@
       border-color: var(--primary);
       color: var(--primary);
       transform: translateY(-1px);
+    }
+
+    .quick-pill:active {
+      transform: scale(0.94);
     }
 
     .form-submit-wrap {
@@ -680,28 +784,44 @@
       white-space: nowrap;
     }
 
-    /* แถบค้นหาและตัวกรองเหนือตาราง */
+    /* Toolbar + macOS Sliding Segmented Control */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 14px 16px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       background: var(--surface-muted);
     }
 
-    .filter-pills {
+    .seg-track {
+      position: relative;
       display: inline-flex;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      align-items: center;
+      background: var(--seg-bg);
+      border-radius: 11px;
       padding: 3px;
-      gap: 3px;
+      gap: 2px;
+    }
+
+    .seg-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 0;
+      border-radius: 8.5px;
+      background: var(--seg-thumb);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+      transition: transform 0.38s var(--ease-spring), width 0.38s var(--ease-spring);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .filter-pill {
+      position: relative;
+      z-index: 1;
       appearance: none;
       border: none;
       background: transparent;
@@ -709,10 +829,10 @@
       font-family: inherit;
       font-size: 0.82rem;
       font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 9px;
+      padding: 6px 14px;
+      border-radius: 8.5px;
       cursor: pointer;
-      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      transition: color 0.22s ease;
     }
 
     .filter-pill:hover {
@@ -720,16 +840,14 @@
     }
 
     .filter-pill.active {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #ffffff;
-      box-shadow: var(--shadow-sm);
+      color: var(--text);
     }
 
     .search-box {
       position: relative;
       flex: 1;
-      min-width: 210px;
-      max-width: 320px;
+      min-width: 220px;
+      max-width: 380px;
     }
 
     .search-icon {
@@ -752,7 +870,7 @@
       color: var(--text);
       font-family: inherit;
       font-size: 0.85rem;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.2s ease, box-shadow 0.25s var(--ease-apple);
     }
 
     .search-input:focus {
@@ -772,15 +890,15 @@
       border-radius: 50%;
       background: var(--neutral-bg);
       color: var(--muted);
-      font-size: 0.85rem;
-      line-height: 1;
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: color 0.15s ease, transform 0.2s var(--ease-spring);
     }
 
     .search-clear:hover {
       color: var(--text);
+      transform: translateY(-50%) scale(1.08);
     }
 
     /* ตาราง */
@@ -799,40 +917,39 @@
     thead th {
       background-color: var(--surface-muted);
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      text-transform: uppercase;
       letter-spacing: 0.02em;
       text-align: left;
-      padding: 12px 12px;
+      padding: 11px 14px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
 
     tbody tr {
-      transition: background-color 0.15s ease;
+      transition: background-color 0.18s ease;
     }
 
     tbody tr.row-enter {
-      animation: rowFadeIn 0.32s ease both;
+      animation: macRowIn 0.38s var(--ease-apple) both;
     }
 
-    @keyframes rowFadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes macRowIn {
+      from { opacity: 0; transform: translateY(7px) scale(0.995); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     tbody tr.row-flash {
-      animation: flashSuccess 0.9s ease;
+      animation: flashSuccess 0.95s var(--ease-apple);
     }
 
     @keyframes flashSuccess {
-      0% { background-color: rgba(16, 185, 129, 0.24); }
+      0% { background-color: rgba(52, 199, 89, 0.24); }
       100% { background-color: transparent; }
     }
 
     tbody td {
-      padding: 12px 12px;
+      padding: 11px 14px;
       border-bottom: 1px solid var(--border);
       font-size: 0.9rem;
       vertical-align: middle;
@@ -848,11 +965,10 @@
       background-color: var(--primary-soft);
     }
 
-    /* สัดส่วนคอลัมน์พอดี iPad (768px / 1024px) และ Desktop */
-    col.col-id { width: 10%; }
-    col.col-item { width: 24%; }
-    col.col-borrower { width: 21%; }
-    col.col-status { width: 25%; }
+    col.col-id { width: 8%; }
+    col.col-item { width: 26%; }
+    col.col-borrower { width: 22%; }
+    col.col-status { width: 24%; }
     col.col-created { width: 20%; }
 
     .cell-id {
@@ -864,7 +980,7 @@
     .item-cell {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-weight: 700;
     }
 
@@ -872,18 +988,18 @@
       width: 30px;
       height: 30px;
       border-radius: 9px;
-      background: var(--surface-muted);
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
+      color: var(--primary);
       display: grid;
       place-items: center;
-      font-size: 1rem;
       flex-shrink: 0;
     }
 
     .borrower-cell {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-weight: 600;
     }
 
@@ -891,13 +1007,14 @@
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #60a5fa, #6366f1);
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #ffffff;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 122, 255, 0.24);
     }
 
     .cell-date {
@@ -905,31 +1022,60 @@
       font-size: 0.82rem;
     }
 
-    /* Segmented Toggle สถานะ (กด 1 ครั้งสลับ ยืมอยู่ / คืนแล้ว) */
+    /* macOS Sliding Segmented Switch ในตาราง */
     .status-switch {
-      display: inline-flex;
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
       align-items: center;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
+      background: var(--seg-bg);
       border-radius: 999px;
       padding: 3px;
-      gap: 3px;
-      max-width: 100%;
+      min-width: 176px;
+    }
+
+    .status-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      border-radius: 999px;
+      background: var(--warn-bg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      transition: transform 0.38s var(--ease-spring), background-color 0.25s ease, box-shadow 0.25s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .status-switch[data-state="returned"] .status-thumb {
+      transform: translateX(100%);
+      background: var(--ok-bg);
+    }
+
+    .status-switch[data-state="none"] .status-thumb {
+      opacity: 0;
     }
 
     .status-opt {
+      position: relative;
+      z-index: 1;
       appearance: none;
       border: none;
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: color 0.22s ease, transform 0.2s var(--ease-spring);
     }
 
     .status-opt:hover:not(:disabled):not(.active) {
@@ -937,23 +1083,19 @@
     }
 
     .status-opt:active:not(:disabled) {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .status-opt.active.borrowed {
-      background: var(--warn-bg);
       color: var(--warn-text);
-      box-shadow: 0 1px 4px rgba(245, 158, 11, 0.25);
     }
 
     .status-opt.active.returned {
-      background: var(--ok-bg);
       color: var(--ok-text);
-      box-shadow: 0 1px 4px rgba(16, 185, 129, 0.25);
     }
 
     .status-opt:disabled {
-      opacity: 0.6;
+      opacity: 0.65;
       cursor: wait;
     }
 
@@ -968,7 +1110,7 @@
       display: inline-block;
       padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       background: var(--late-bg);
       color: var(--late-text);
@@ -984,8 +1126,8 @@
     }
 
     .skeleton-pill {
-      height: 28px;
-      width: 130px;
+      height: 30px;
+      width: 170px;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
       background-size: 200% 100%;
@@ -1000,30 +1142,36 @@
     /* Empty state */
     .empty-state {
       text-align: center;
-      padding: 40px 16px;
+      padding: 42px 16px;
       color: var(--muted);
     }
 
-    .empty-emoji {
-      font-size: 2.3rem;
-      margin-bottom: 6px;
-      display: block;
+    .empty-icon-wrap {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
     }
 
     .empty-title {
-      margin: 0 0 6px;
+      margin: 0 0 5px;
       font-size: 0.98rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .empty-sub {
-      margin: 0 0 12px;
-      font-size: 0.85rem;
+      margin: 0 0 14px;
+      font-size: 0.84rem;
     }
 
     .footer-meta {
       margin-top: 12px;
+      padding: 0 4px;
       font-size: 0.8rem;
       color: var(--muted);
       display: flex;
@@ -1032,16 +1180,18 @@
       gap: 8px;
     }
 
-    /* Toast แจ้งเตือนมุมขวาล่าง */
+    /* macOS Dynamic Notification Pill (Top Center) */
     .toast-stack {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 60;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 8px;
-      max-width: calc(100vw - 36px);
+      max-width: calc(100vw - 28px);
       pointer-events: none;
     }
 
@@ -1049,38 +1199,51 @@
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 11px 16px;
-      border-radius: 14px;
-      background: var(--surface-solid);
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
       color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: 0 14px 30px -6px rgba(15, 23, 42, 0.25);
-      font-size: 0.88rem;
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -8px rgba(0, 0, 0, 0.24);
+      font-size: 0.86rem;
       font-weight: 700;
-      animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: toastPillIn 0.42s var(--ease-spring) forwards;
     }
 
-    .toast.success {
-      border-left: 4px solid var(--ok);
+    .toast-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
 
-    .toast.info {
-      border-left: 4px solid var(--primary);
+    .toast.success .toast-badge {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .toast.info .toast-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
     }
 
     .toast.leaving {
-      animation: toastOut 0.22s ease forwards;
+      animation: toastPillOut 0.26s var(--ease-apple) forwards;
     }
 
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+    @keyframes toastPillIn {
+      from { opacity: 0; transform: translateY(-20px) scale(0.88); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    @keyframes toastOut {
+    @keyframes toastPillOut {
       from { opacity: 1; transform: translateY(0) scale(1); }
-      to { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to { opacity: 0; transform: translateY(-14px) scale(0.92); }
     }
 
     /* Confetti Layer */
@@ -1088,14 +1251,14 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 70;
+      z-index: 65;
       overflow: hidden;
     }
 
     .confetti-piece {
       position: absolute;
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 2px;
       will-change: transform, opacity;
     }
@@ -1104,19 +1267,25 @@
       display: none !important;
     }
 
-    /* Responsive Mobile */
+    /* Tablet / Small Laptop */
+    @media (max-width: 960px) {
+      .bento-top {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .progress-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Mobile */
     @media (max-width: 680px) {
       .container {
-        padding: 14px 12px 32px;
+        padding: 12px 12px 28px;
       }
 
-      .stats-grid {
+      .bento-top {
         grid-template-columns: 1fr;
         gap: 8px;
-      }
-
-      .stat-card {
-        padding: 12px 14px;
       }
 
       .borrow-form-row {
@@ -1137,13 +1306,7 @@
       }
 
       table {
-        min-width: 610px;
-      }
-
-      .toast-stack {
-        right: 12px;
-        left: 12px;
-        bottom: 12px;
+        min-width: 620px;
       }
     }
 
@@ -1164,9 +1327,11 @@
   <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
 
   <main class="container">
-    <header class="header">
+    <header class="header mac-reveal">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">🏅</div>
+        <div class="brand-icon" aria-hidden="true">
+          <span class="icon" data-icon="trophy" data-size="22"></span>
+        </div>
         <div class="brand-text">
           <div class="title-row">
             <h1>ระบบยืม-คืนอุปกรณ์กีฬา</h1>
@@ -1181,28 +1346,26 @@
 
       <div class="actions">
         <button id="theme-btn" class="btn btn-ghost" type="button" aria-label="สลับโหมดสี">
-          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-icon" class="icon" aria-hidden="true"></span>
           <span id="theme-label">โหมดมืด</span>
         </button>
         <button id="refresh-btn" class="btn" type="button">
-          <svg id="refresh-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="23 4 23 10 17 10"></polyline>
-            <polyline points="1 20 1 14 7 14"></polyline>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-          </svg>
+          <span id="refresh-icon" class="icon" data-icon="refresh" data-size="16" aria-hidden="true"></span>
           <span id="refresh-label">รีเฟรชข้อมูล</span>
         </button>
       </div>
     </header>
 
-    <!-- การ์ดสถิติ (คลิกเพื่อกรองตารางได้) -->
-    <section class="stats-grid" aria-label="สรุปสถานะการยืม-คืน">
+    <!-- Bento สรุปสถิติ + Progress เต็มความกว้าง -->
+    <section class="bento-top mac-reveal mac-delay-1" aria-label="สรุปสถานะการยืม-คืน">
       <button type="button" class="stat-card active" data-filter="all">
         <div class="stat-meta">
           <div class="stat-label">รายการทั้งหมด</div>
           <div id="stat-total" class="stat-value">0</div>
         </div>
-        <div class="stat-icon all" aria-hidden="true">📋</div>
+        <div class="stat-icon all" aria-hidden="true">
+          <span class="icon" data-icon="layers" data-size="20"></span>
+        </div>
       </button>
 
       <button type="button" class="stat-card" data-filter="borrowed">
@@ -1210,7 +1373,9 @@
           <div class="stat-label">กำลังยืมอยู่</div>
           <div id="stat-borrowed" class="stat-value">0</div>
         </div>
-        <div class="stat-icon borrowed" aria-hidden="true">⏳</div>
+        <div class="stat-icon borrowed" aria-hidden="true">
+          <span class="icon" data-icon="clock" data-size="20"></span>
+        </div>
       </button>
 
       <button type="button" class="stat-card" data-filter="returned">
@@ -1218,30 +1383,42 @@
           <div class="stat-label">คืนแล้ว</div>
           <div id="stat-returned" class="stat-value">0</div>
         </div>
-        <div class="stat-icon returned" aria-hidden="true">✅</div>
+        <div class="stat-icon returned" aria-hidden="true">
+          <span class="icon" data-icon="checkCircle" data-size="20"></span>
+        </div>
       </button>
-    </section>
 
-    <section class="card progress-wrap" aria-label="อัตราการคืนอุปกรณ์">
-      <span class="progress-label">ความคืบหน้าการคืน</span>
-      <div class="progress-track">
-        <div id="return-progress-fill" class="progress-fill"></div>
+      <div class="card progress-card" aria-label="อัตราการคืนอุปกรณ์">
+        <div class="progress-head">
+          <span class="progress-label">ความคืบหน้าการคืน</span>
+          <span id="return-progress-pct" class="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="return-progress-fill" class="progress-fill"></div>
+        </div>
       </div>
-      <span id="return-progress-pct" class="progress-pct">0%</span>
     </section>
 
     <section id="error-panel" class="error-panel" role="alert" aria-live="assertive">
       <div class="error-header">
-        <p id="error-title" class="error-title">เกิดข้อผิดพลาดในการโหลดข้อมูล</p>
+        <p id="error-title" class="error-title">
+          <span class="icon" data-icon="alert" data-size="18" aria-hidden="true"></span>
+          <span id="error-title-text">เกิดข้อผิดพลาดในการโหลดข้อมูล</span>
+        </p>
         <button id="error-close" class="error-close" type="button">ปิด</button>
       </div>
       <p id="error-message" class="error-message"></p>
       <pre id="error-detail" class="error-detail"></pre>
     </section>
 
-    <section class="card form-card" aria-label="เพิ่มรายการยืมใหม่">
+    <section class="card form-card mac-reveal mac-delay-2" aria-label="เพิ่มรายการยืมใหม่">
       <div class="form-head">
-        <h2 class="form-title">✨ เพิ่มรายการยืมใหม่</h2>
+        <h2 class="form-title">
+          <span class="form-title-badge" aria-hidden="true">
+            <span class="icon" data-icon="plus" data-size="16"></span>
+          </span>
+          <span>เพิ่มรายการยืมใหม่</span>
+        </h2>
         <span class="form-hint">แตะเลือกอุปกรณ์ด้านล่าง แล้วระบุชื่อผู้ยืม</span>
       </div>
 
@@ -1251,39 +1428,51 @@
           <input type="hidden" id="input-item" name="item" value="" />
           <div id="equip-grid" class="equip-grid" role="radiogroup" aria-label="เลือกประเภทอุปกรณ์">
             <button type="button" class="equip-chip" data-value="ลูกฟุตบอล" role="radio" aria-checked="false">
-              <span class="chip-emoji" aria-hidden="true">⚽</span><span>ลูกฟุตบอล</span>
+              <span class="icon chip-icon" data-icon="football" data-size="18" aria-hidden="true"></span>
+              <span>ลูกฟุตบอล</span>
             </button>
             <button type="button" class="equip-chip" data-value="ลูกวอลเล่" role="radio" aria-checked="false">
-              <span class="chip-emoji" aria-hidden="true">🏐</span><span>ลูกวอลเล่</span>
+              <span class="icon chip-icon" data-icon="volleyball" data-size="18" aria-hidden="true"></span>
+              <span>ลูกวอลเล่</span>
             </button>
             <button type="button" class="equip-chip" data-value="ลูกเปตอง" role="radio" aria-checked="false">
-              <span class="chip-emoji" aria-hidden="true">🥎</span><span>ลูกเปตอง</span>
+              <span class="icon chip-icon" data-icon="petanque" data-size="18" aria-hidden="true"></span>
+              <span>ลูกเปตอง</span>
             </button>
             <button type="button" class="equip-chip" data-value="ลูกบาสเกตบอล" role="radio" aria-checked="false">
-              <span class="chip-emoji" aria-hidden="true">🏀</span><span>ลูกบาสเกตบอล</span>
+              <span class="icon chip-icon" data-icon="basketball" data-size="18" aria-hidden="true"></span>
+              <span>ลูกบาสเกตบอล</span>
             </button>
             <button type="button" class="equip-chip" data-value="ลูกตะกร้อ" role="radio" aria-checked="false">
-              <span class="chip-emoji" aria-hidden="true">🟡</span><span>ลูกตะกร้อ</span>
+              <span class="icon chip-icon" data-icon="takraw" data-size="18" aria-hidden="true"></span>
+              <span>ลูกตะกร้อ</span>
             </button>
             <button type="button" class="equip-chip" data-value="ไม้แบดมินตัน" role="radio" aria-checked="false">
-              <span class="chip-emoji" aria-hidden="true">🏸</span><span>ไม้แบดมินตัน</span>
+              <span class="icon chip-icon" data-icon="badminton" data-size="18" aria-hidden="true"></span>
+              <span>ไม้แบดมินตัน</span>
             </button>
             <button type="button" class="equip-chip" data-value="ลูกปิงปอง" role="radio" aria-checked="false">
-              <span class="chip-emoji" aria-hidden="true">🏓</span><span>ลูกปิงปอง</span>
+              <span class="icon chip-icon" data-icon="pingpong" data-size="18" aria-hidden="true"></span>
+              <span>ลูกปิงปอง</span>
             </button>
             <button type="button" class="equip-chip" data-value="__other__" role="radio" aria-checked="false">
-              <span class="chip-emoji" aria-hidden="true">✏️</span><span>อื่นๆ (ระบุเอง)</span>
+              <span class="icon chip-icon" data-icon="edit" data-size="17" aria-hidden="true"></span>
+              <span>อื่นๆ (ระบุเอง)</span>
             </button>
           </div>
-          <input
-            id="input-item-custom"
-            name="item_custom"
-            type="text"
-            class="form-input custom-item-input"
-            placeholder="ระบุชื่ออุปกรณ์ที่ต้องการยืม"
-            autocomplete="off"
-            hidden
-          />
+
+          <div id="custom-collapse" class="custom-collapse">
+            <div class="custom-collapse-inner">
+              <input
+                id="input-item-custom"
+                name="item_custom"
+                type="text"
+                class="form-input"
+                placeholder="ระบุชื่ออุปกรณ์ที่ต้องการยืม"
+                autocomplete="off"
+              />
+            </div>
+          </div>
           <span id="error-item" class="field-error" role="alert"></span>
         </div>
 
@@ -1304,7 +1493,7 @@
 
           <div class="form-submit-wrap">
             <button id="save-btn" class="btn btn-save" type="submit">
-              <span aria-hidden="true">💾</span>
+              <span class="icon" data-icon="save" data-size="16" aria-hidden="true"></span>
               <span id="save-btn-label">บันทึกการยืม</span>
             </button>
           </div>
@@ -1312,21 +1501,17 @@
       </form>
     </section>
 
-    <section class="card" aria-label="ตารางข้อมูลการยืม">
+    <section class="card mac-reveal mac-delay-3" aria-label="ตารางข้อมูลการยืม">
       <div class="toolbar">
-        <div class="filter-pills" role="tablist" aria-label="กรองตามสถานะ">
+        <div id="filter-seg" class="seg-track" role="tablist" aria-label="กรองตามสถานะ">
+          <span id="filter-thumb" class="seg-thumb" aria-hidden="true"></span>
           <button type="button" class="filter-pill active" data-filter="all">ทั้งหมด</button>
           <button type="button" class="filter-pill" data-filter="borrowed">ยืมอยู่</button>
           <button type="button" class="filter-pill" data-filter="returned">คืนแล้ว</button>
         </div>
 
         <div class="search-box">
-          <span class="search-icon" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </span>
+          <span class="search-icon" data-icon="search" data-size="15" aria-hidden="true"></span>
           <input
             id="search-input"
             type="search"
@@ -1334,7 +1519,9 @@
             placeholder="ค้นหาอุปกรณ์หรือชื่อผู้ยืม... (กด /)"
             autocomplete="off"
           />
-          <button id="search-clear" class="search-clear" type="button" aria-label="ล้างคำค้นหา" hidden>×</button>
+          <button id="search-clear" class="search-clear" type="button" aria-label="ล้างคำค้นหา" hidden>
+            <span class="icon" data-icon="close" data-size="13" aria-hidden="true"></span>
+          </button>
         </div>
       </div>
 
@@ -1361,7 +1548,7 @@
       </div>
     </section>
 
-    <div class="footer-meta">
+    <div class="footer-meta mac-reveal mac-delay-4">
       <span id="visible-count">แสดง 0 รายการ</span>
       <span id="last-updated"></span>
     </div>
@@ -1377,15 +1564,69 @@
       const STATUS_BORROWED = "ยืมอยู่";
       const STATUS_RETURNED = "คืนแล้ว";
 
-      const EQUIPMENT_ICONS = {
-        "ลูกฟุตบอล": "⚽",
-        "ลูกวอลเล่": "🏐",
-        "ลูกเปตอง": "🥎",
-        "ลูกบาสเกตบอล": "🏀",
-        "ลูกตะกร้อ": "🟡",
-        "ไม้แบดมินตัน": "🏸",
-        "ลูกปิงปอง": "🏓"
+      /* ไอคอน SVG แบบ Vector ล้วน (ไม่ใช้อิโมจิ) */
+      const SVG_ICONS = {
+        trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+        moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+        refresh: '<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+        layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+        clock: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
+        checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+        check: '<polyline points="20 6 9 17 4 12"/>',
+        plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+        save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+        search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+        close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+        alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+        inbox: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+        football: '<circle cx="12" cy="12" r="9.5"/><polygon points="12 7.5 16 10.4 14.5 15 9.5 15 8 10.4"/><line x1="12" y1="2.5" x2="12" y2="7.5"/><line x1="21" y1="9" x2="16" y2="10.4"/><line x1="17.6" y1="19.6" x2="14.5" y2="15"/><line x1="6.4" y1="19.6" x2="9.5" y2="15"/><line x1="3" y1="9" x2="8" y2="10.4"/>',
+        volleyball: '<circle cx="12" cy="12" r="9.5"/><path d="M12 2.5a11 11 0 0 1 0 9.5"/><path d="M12 12a11 11 0 0 1 8.2 4.8"/><path d="M12 12a11 11 0 0 1-8.2 4.8"/><path d="M6.5 4.3a12 12 0 0 1 11 0"/><path d="M2.8 14.5a12 12 0 0 0 5.5 6"/><path d="M21.2 14.5a12 12 0 0 1-5.5 6"/>',
+        petanque: '<circle cx="12" cy="12" r="9.5"/><path d="M3.5 9.5h17"/><path d="M3.5 14.5h17"/><circle cx="12" cy="12" r="3"/>',
+        basketball: '<circle cx="12" cy="12" r="9.5"/><line x1="2.5" y1="12" x2="21.5" y2="12"/><line x1="12" y1="2.5" x2="12" y2="21.5"/><path d="M5.5 5.2a9 9 0 0 1 0 13.6"/><path d="M18.5 5.2a9 9 0 0 0 0 13.6"/>',
+        takraw: '<circle cx="12" cy="12" r="9.5"/><path d="M5.5 5.5 18.5 18.5"/><path d="M18.5 5.5 5.5 18.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><ellipse cx="12" cy="12" rx="9.5" ry="4.5"/>',
+        badminton: '<ellipse cx="15" cy="9" rx="4.5" ry="6" transform="rotate(45 15 9)"/><line x1="10.8" y1="13.2" x2="4.5" y2="19.5"/><line x1="3.5" y1="20.5" x2="5.5" y2="18.5" stroke-width="3"/><line x1="12.5" y1="6.5" x2="17.5" y2="11.5"/><line x1="11.5" y1="10" x2="15.5" y2="6"/>',
+        pingpong: '<path d="M14.5 4.5a5.5 5.5 0 0 0-7.8 7.8l1.8 1.8a5.5 5.5 0 0 0 7.8-7.8Z"/><line x1="7.5" y1="16.5" x2="3.5" y2="20.5" stroke-width="2.8"/><circle cx="18.5" cy="17.5" r="2.5"/>',
+        edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+        cube: '<path d="m21 16-9 5-9-5V8l9-5 9 5Z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>'
       };
+
+      const EQUIPMENT_ICON_KEY = {
+        "ลูกฟุตบอล": "football",
+        "ลูกวอลเล่": "volleyball",
+        "ลูกเปตอง": "petanque",
+        "ลูกบาสเกตบอล": "basketball",
+        "ลูกตะกร้อ": "takraw",
+        "ไม้แบดมินตัน": "badminton",
+        "ลูกปิงปอง": "pingpong"
+      };
+
+      function createSvgMarkup(name, size) {
+        const s = size || 18;
+        const paths = SVG_ICONS[name] || SVG_ICONS.cube;
+        return (
+          '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+          paths +
+          "</svg>"
+        );
+      }
+
+      function createIconEl(name, size, extraClass) {
+        const span = document.createElement("span");
+        span.className = extraClass ? "icon " + extraClass : "icon";
+        span.setAttribute("aria-hidden", "true");
+        span.innerHTML = createSvgMarkup(name, size);
+        return span;
+      }
+
+      function hydrateStaticIcons() {
+        const nodes = document.querySelectorAll("[data-icon]");
+        nodes.forEach(function (node) {
+          const name = node.getAttribute("data-icon");
+          const size = parseInt(node.getAttribute("data-size") || "18", 10);
+          node.innerHTML = createSvgMarkup(name, size);
+        });
+      }
 
       const tableBody = document.getElementById("table-body");
       const refreshBtn = document.getElementById("refresh-btn");
@@ -1405,7 +1646,7 @@
       const returnProgressPct = document.getElementById("return-progress-pct");
 
       const errorPanel = document.getElementById("error-panel");
-      const errorTitle = document.getElementById("error-title");
+      const errorTitleText = document.getElementById("error-title-text");
       const errorMessage = document.getElementById("error-message");
       const errorDetail = document.getElementById("error-detail");
       const errorClose = document.getElementById("error-close");
@@ -1414,6 +1655,7 @@
       const equipGrid = document.getElementById("equip-grid");
       const equipChips = Array.prototype.slice.call(equipGrid.querySelectorAll(".equip-chip"));
       const inputItem = document.getElementById("input-item");
+      const customCollapse = document.getElementById("custom-collapse");
       const inputItemCustom = document.getElementById("input-item-custom");
       const inputBorrower = document.getElementById("input-borrower");
       const quickBorrowersEl = document.getElementById("quick-borrowers");
@@ -1422,9 +1664,12 @@
       const saveBtn = document.getElementById("save-btn");
       const saveBtnLabel = document.getElementById("save-btn-label");
 
+      const filterSeg = document.getElementById("filter-seg");
+      const filterThumb = document.getElementById("filter-thumb");
+      const filterPills = Array.prototype.slice.call(filterSeg.querySelectorAll(".filter-pill"));
+      const filterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
       const searchInput = document.getElementById("search-input");
       const searchClear = document.getElementById("search-clear");
-      const filterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
       const toastStack = document.getElementById("toast-stack");
       const confettiLayer = document.getElementById("confetti-layer");
 
@@ -1439,11 +1684,11 @@
         const isDark = theme === "dark";
         if (isDark) {
           document.documentElement.setAttribute("data-theme", "dark");
-          themeIcon.textContent = "☀️";
+          themeIcon.innerHTML = createSvgMarkup("sun", 16);
           themeLabel.textContent = "โหมดสว่าง";
         } else {
           document.documentElement.removeAttribute("data-theme");
-          themeIcon.textContent = "🌙";
+          themeIcon.innerHTML = createSvgMarkup("moon", 16);
           themeLabel.textContent = "โหมดมืด";
         }
       }
@@ -1470,19 +1715,37 @@
         } catch (_) {}
       }
 
+      /* ---------------- macOS Sliding Segmented Thumb ---------------- */
+      function positionFilterThumb(instant) {
+        const activeBtn = filterPills.find(function (b) {
+          return b.dataset.filter === activeFilter;
+        }) || filterPills[0];
+        if (!activeBtn) return;
+
+        if (instant) {
+          filterThumb.style.transition = "none";
+        }
+        filterThumb.style.width = activeBtn.offsetWidth + "px";
+        filterThumb.style.transform = "translateX(" + activeBtn.offsetLeft + "px)";
+        if (instant) {
+          void filterThumb.offsetWidth;
+          filterThumb.style.transition = "";
+        }
+      }
+
       /* ---------------- Toast & Confetti ---------------- */
       function showToast(message, type) {
         const toast = document.createElement("div");
         toast.className = "toast " + (type || "info");
 
-        const icon = document.createElement("span");
-        icon.setAttribute("aria-hidden", "true");
-        icon.textContent = type === "success" ? "🎉" : "✨";
+        const badge = document.createElement("span");
+        badge.className = "toast-badge";
+        badge.appendChild(createIconEl(type === "success" ? "check" : "clock", 13));
 
         const text = document.createElement("span");
         text.textContent = message;
 
-        toast.appendChild(icon);
+        toast.appendChild(badge);
         toast.appendChild(text);
         toastStack.appendChild(toast);
 
@@ -1492,8 +1755,8 @@
             if (toast.parentNode) {
               toast.parentNode.removeChild(toast);
             }
-          }, 240);
-        }, 2600);
+          }, 280);
+        }, 2500);
       }
 
       function launchConfetti(originEl) {
@@ -1505,7 +1768,7 @@
           : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
         const originX = rect.left + rect.width / 2;
         const originY = rect.top + rect.height / 2;
-        const colors = ["#2563eb", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#06b6d4"];
+        const colors = ["#007aff", "#34c759", "#ff9f0a", "#af52de", "#ff2d55", "#5ac8fa"];
 
         for (let i = 0; i < 18; i++) {
           const piece = document.createElement("span");
@@ -1516,18 +1779,18 @@
           confettiLayer.appendChild(piece);
 
           const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.4;
-          const velocity = 45 + Math.random() * 85;
+          const velocity = 45 + Math.random() * 80;
           const dx = Math.cos(angle) * velocity;
-          const dy = Math.sin(angle) * velocity - 35;
+          const dy = Math.sin(angle) * velocity - 32;
           const rot = (Math.random() - 0.5) * 420;
 
           if (piece.animate) {
             const anim = piece.animate(
               [
                 { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1 },
-                { transform: "translate(" + dx + "px, " + (dy + 55) + "px) rotate(" + rot + "deg) scale(0.4)", opacity: 0 }
+                { transform: "translate(" + dx + "px, " + (dy + 52) + "px) rotate(" + rot + "deg) scale(0.35)", opacity: 0 }
               ],
-              { duration: 680 + Math.random() * 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+              { duration: 680 + Math.random() * 200, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
             );
             anim.onfinish = function () {
               if (piece.parentNode) {
@@ -1542,7 +1805,7 @@
 
       /* ---------------- Error & Form Helpers ---------------- */
       function showError(title, message, detailObj) {
-        errorTitle.textContent = title || "เกิดข้อผิดพลาด";
+        errorTitleText.textContent = title || "เกิดข้อผิดพลาด";
         errorMessage.textContent = message || "ไม่สามารถดึงข้อมูลจากเซิร์ฟเวอร์ได้";
 
         if (detailObj) {
@@ -1588,7 +1851,8 @@
         });
 
         const isOther = value === OTHER_ITEM_VALUE;
-        inputItemCustom.hidden = !isOther;
+        customCollapse.classList.toggle("open", isOther);
+        inputItemCustom.disabled = !isOther;
         if (!isOther) {
           inputItemCustom.value = "";
           inputItemCustom.classList.remove("invalid");
@@ -1674,18 +1938,19 @@
         }).format(date);
       }
 
-      function getItemIcon(itemName) {
+      function getItemIconKey(itemName) {
         const name = String(itemName || "").trim();
-        if (EQUIPMENT_ICONS[name]) {
-          return EQUIPMENT_ICONS[name];
+        if (EQUIPMENT_ICON_KEY[name]) {
+          return EQUIPMENT_ICON_KEY[name];
         }
-        if (name.includes("บอล")) return "⚽";
-        if (name.includes("วอล")) return "🏐";
-        if (name.includes("เปตอง")) return "🥎";
-        if (name.includes("บาส")) return "🏀";
-        if (name.includes("แบด")) return "🏸";
-        if (name.includes("ปิงปอง")) return "🏓";
-        return "🎯";
+        if (name.includes("บอล")) return "football";
+        if (name.includes("วอล")) return "volleyball";
+        if (name.includes("เปตอง")) return "petanque";
+        if (name.includes("บาส")) return "basketball";
+        if (name.includes("ตะกร้อ")) return "takraw";
+        if (name.includes("แบด")) return "badminton";
+        if (name.includes("ปิงปอง")) return "pingpong";
+        return "cube";
       }
 
       function getInitialChar(name) {
@@ -1730,7 +1995,7 @@
           el.textContent = String(targetVal);
           return;
         }
-        const duration = 360;
+        const duration = 380;
         const startTime = performance.now();
 
         function step(now) {
@@ -1769,7 +2034,7 @@
       function renderQuickBorrowers() {
         const seen = new Set();
         const names = [];
-        for (let i = 0; i < allRows.length && names.length < 5; i++) {
+        for (let i = 0; i < allRows.length && names.length < 6; i++) {
           const name = String(allRows[i].borrower || "").trim();
           if (name && !seen.has(name)) {
             seen.add(name);
@@ -1834,10 +2099,9 @@
         const box = document.createElement("div");
         box.className = "empty-state";
 
-        const emoji = document.createElement("span");
-        emoji.className = "empty-emoji";
-        emoji.setAttribute("aria-hidden", "true");
-        emoji.textContent = showResetFilter ? "🔍" : "📭";
+        const iconWrap = document.createElement("div");
+        iconWrap.className = "empty-icon-wrap";
+        iconWrap.appendChild(createIconEl(showResetFilter ? "search" : "inbox", 24));
 
         const title = document.createElement("p");
         title.className = "empty-title";
@@ -1847,7 +2111,7 @@
         sub.className = "empty-sub";
         sub.textContent = subText;
 
-        box.appendChild(emoji);
+        box.appendChild(iconWrap);
         box.appendChild(title);
         box.appendChild(sub);
 
@@ -1861,7 +2125,7 @@
             searchQuery = "";
             searchInput.value = "";
             searchClear.hidden = true;
-            renderFilteredRows();
+            renderFilteredRows(true);
           });
           box.appendChild(resetBtn);
         }
@@ -1876,6 +2140,7 @@
         filterButtons.forEach(function (btn) {
           btn.classList.toggle("active", btn.dataset.filter === filterName);
         });
+        positionFilterThumb(false);
       }
 
       function getFilteredRows() {
@@ -1898,43 +2163,63 @@
       }
 
       /* ---------------- Status Toggle & PATCH ---------------- */
+      function setSwitchVisual(switchWrap, btnBorrowed, btnReturned, statusStr) {
+        const isBorrowed = statusStr === STATUS_BORROWED || (!isReturnedStatus(statusStr) && isBorrowedStatus(statusStr));
+        const isReturned = statusStr === STATUS_RETURNED || isReturnedStatus(statusStr);
+        const state = isReturned ? "returned" : (isBorrowed ? "borrowed" : "none");
+
+        switchWrap.setAttribute("data-state", state);
+        btnBorrowed.className = "status-opt" + (state === "borrowed" ? " active borrowed" : "");
+        btnBorrowed.setAttribute("aria-pressed", state === "borrowed" ? "true" : "false");
+
+        btnReturned.className = "status-opt" + (state === "returned" ? " active returned" : "");
+        btnReturned.setAttribute("aria-pressed", state === "returned" ? "true" : "false");
+        return state;
+      }
+
       function createStatusControl(row) {
         const currentStatus = normalizeStatus(row.status);
-        const isBorrowed = currentStatus === STATUS_BORROWED || (!isReturnedStatus(currentStatus) && isBorrowedStatus(currentStatus));
-        const isReturned = currentStatus === STATUS_RETURNED || isReturnedStatus(currentStatus);
-        const isStandard = isBorrowed || isReturned;
+        const isStandard =
+          currentStatus === STATUS_BORROWED ||
+          currentStatus === STATUS_RETURNED ||
+          isBorrowedStatus(currentStatus) ||
+          isReturnedStatus(currentStatus);
 
         const switchWrap = document.createElement("div");
         switchWrap.className = "status-switch";
-        switchWrap.setAttribute(
-          "role",
-          "group"
-        );
-        switchWrap.setAttribute(
-          "aria-label",
-          "เปลี่ยนสถานะของ " + displayValue(row.item)
-        );
+        switchWrap.setAttribute("role", "group");
+        switchWrap.setAttribute("aria-label", "เปลี่ยนสถานะของ " + displayValue(row.item));
+
+        const thumb = document.createElement("span");
+        thumb.className = "status-thumb";
+        thumb.setAttribute("aria-hidden", "true");
 
         const btnBorrowed = document.createElement("button");
         btnBorrowed.type = "button";
-        btnBorrowed.className = "status-opt" + (isBorrowed ? " active borrowed" : "");
-        btnBorrowed.textContent = "⏳ ยืมอยู่";
-        btnBorrowed.setAttribute("aria-pressed", isBorrowed ? "true" : "false");
+        btnBorrowed.appendChild(createIconEl("clock", 13));
+        const lblBorrowed = document.createElement("span");
+        lblBorrowed.textContent = STATUS_BORROWED;
+        btnBorrowed.appendChild(lblBorrowed);
 
         const btnReturned = document.createElement("button");
         btnReturned.type = "button";
-        btnReturned.className = "status-opt" + (isReturned ? " active returned" : "");
-        btnReturned.textContent = "✅ คืนแล้ว";
-        btnReturned.setAttribute("aria-pressed", isReturned ? "true" : "false");
+        btnReturned.appendChild(createIconEl("check", 13));
+        const lblReturned = document.createElement("span");
+        lblReturned.textContent = STATUS_RETURNED;
+        btnReturned.appendChild(lblReturned);
+
+        switchWrap.appendChild(thumb);
+        switchWrap.appendChild(btnBorrowed);
+        switchWrap.appendChild(btnReturned);
+
+        setSwitchVisual(switchWrap, btnBorrowed, btnReturned, currentStatus);
 
         function onSelectStatus(targetStatus, triggerBtn) {
-          if (
-            (targetStatus === STATUS_BORROWED && isBorrowed && currentStatus === STATUS_BORROWED) ||
-            (targetStatus === STATUS_RETURNED && isReturned && currentStatus === STATUS_RETURNED)
-          ) {
+          const latest = normalizeStatus(row.status);
+          if (latest === targetStatus) {
             return;
           }
-          updateBorrowStatus(row, targetStatus, [btnBorrowed, btnReturned], triggerBtn);
+          updateBorrowStatus(row, targetStatus, switchWrap, btnBorrowed, btnReturned, triggerBtn);
         }
 
         btnBorrowed.addEventListener("click", function () {
@@ -1944,9 +2229,6 @@
         btnReturned.addEventListener("click", function () {
           onSelectStatus(STATUS_RETURNED, btnReturned);
         });
-
-        switchWrap.appendChild(btnBorrowed);
-        switchWrap.appendChild(btnReturned);
 
         if (!isStandard && currentStatus) {
           const wrap = document.createElement("div");
@@ -1962,14 +2244,19 @@
         return switchWrap;
       }
 
-      async function updateBorrowStatus(row, newStatus, buttons, triggerBtn) {
+      async function updateBorrowStatus(row, newStatus, switchWrap, btnBorrowed, btnReturned, triggerBtn) {
         if (row.id === null || row.id === undefined || row.id === "") {
           showError("อัปเดตสถานะไม่สำเร็จ", "ไม่พบค่า ID ของรายการนี้ จึงไม่สามารถแก้ไขสถานะได้", null);
           return;
         }
 
+        const prevStatus = row.status;
         hideError();
-        buttons.forEach(function (b) { b.disabled = true; });
+        btnBorrowed.disabled = true;
+        btnReturned.disabled = true;
+
+        /* เลื่อน Thumb ล่วงหน้าแบบ macOS Spring เพื่อความลื่นไหล */
+        setSwitchVisual(switchWrap, btnBorrowed, btnReturned, newStatus);
 
         const endpoint =
           REST_BASE_URL +
@@ -1992,6 +2279,7 @@
           const parsedBody = await parseResponseBody(response);
 
           if (!response.ok) {
+            setSwitchVisual(switchWrap, btnBorrowed, btnReturned, prevStatus);
             showError(
               "อัปเดตสถานะไม่สำเร็จ (HTTP " + response.status + ")",
               extractErrorMessage(parsedBody, response),
@@ -2006,6 +2294,7 @@
           }
 
           if (Array.isArray(parsedBody) && parsedBody.length === 0) {
+            setSwitchVisual(switchWrap, btnBorrowed, btnReturned, prevStatus);
             showError(
               "อัปเดตสถานะไม่สำเร็จ",
               "เซิร์ฟเวอร์ไม่ได้อัปเดตข้อมูล (อาจติดนโยบาย RLS สำหรับการ UPDATE หรือไม่พบรายการ ID นี้)",
@@ -2022,8 +2311,12 @@
           row.status = updatedStatus;
           flashedRowId = row.id;
           updateStats();
-          renderFilteredRows(false);
           updateLastUpdated();
+
+          /* รอให้สวิตช์เลื่อนจบอย่างนุ่มนวลก่อนอัปเดตแถวเมื่อกรองอยู่ */
+          window.setTimeout(function () {
+            renderFilteredRows(false);
+          }, activeFilter === "all" ? 260 : 340);
 
           if (isReturnedStatus(updatedStatus)) {
             launchConfetti(triggerBtn);
@@ -2032,6 +2325,7 @@
             showToast("เปลี่ยนสถานะเป็น \"ยืมอยู่\" แล้ว", "info");
           }
         } catch (err) {
+          setSwitchVisual(switchWrap, btnBorrowed, btnReturned, prevStatus);
           showError(
             "ไม่สามารถอัปเดตสถานะไปยังเซิร์ฟเวอร์ได้",
             err && err.message ? err.message : String(err),
@@ -2042,7 +2336,8 @@
             }
           );
         } finally {
-          buttons.forEach(function (b) { b.disabled = false; });
+          btnBorrowed.disabled = false;
+          btnReturned.disabled = false;
         }
       }
 
@@ -2076,7 +2371,7 @@
           const tr = document.createElement("tr");
           if (animateEntrance) {
             tr.className = "row-enter";
-            tr.style.animationDelay = Math.min(idx * 25, 220) + "ms";
+            tr.style.animationDelay = Math.min(idx * 24, 200) + "ms";
           }
           if (flashedRowId !== null && String(row.id) === String(flashedRowId)) {
             tr.classList.add("row-flash");
@@ -2092,7 +2387,7 @@
           const itemIcon = document.createElement("span");
           itemIcon.className = "item-badge-icon";
           itemIcon.setAttribute("aria-hidden", "true");
-          itemIcon.textContent = getItemIcon(row.item);
+          itemIcon.appendChild(createIconEl(getItemIconKey(row.item), 17));
           const itemName = document.createElement("span");
           itemName.textContent = displayValue(row.item);
           itemWrap.appendChild(itemIcon);
@@ -2323,7 +2618,9 @@
           selectEquipmentChip(val);
           clearFieldError(equipGrid, errorItem);
           if (val === OTHER_ITEM_VALUE) {
-            inputItemCustom.focus();
+            window.setTimeout(function () {
+              inputItemCustom.focus();
+            }, 80);
           }
         });
       });
@@ -2361,6 +2658,10 @@
         renderFilteredRows(false);
       });
 
+      window.addEventListener("resize", function () {
+        positionFilterThumb(true);
+      });
+
       document.addEventListener("keydown", function (event) {
         const tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : "";
         const isTyping = tag === "input" || tag === "textarea" || tag === "select";
@@ -2380,8 +2681,10 @@
         }
       });
 
+      hydrateStaticIcons();
       initTheme();
       selectEquipmentChip("");
+      positionFilterThumb(true);
       loadBorrowList();
     })();
   </script>
