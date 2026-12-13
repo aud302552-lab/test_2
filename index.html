@@ -966,10 +966,54 @@
     }
 
     col.col-id { width: 8%; }
-    col.col-item { width: 26%; }
-    col.col-borrower { width: 22%; }
-    col.col-status { width: 24%; }
-    col.col-created { width: 20%; }
+    col.col-item { width: 24%; }
+    col.col-borrower { width: 20%; }
+    col.col-status { width: 22%; }
+    col.col-created { width: 17%; }
+    col.col-actions { width: 9%; }
+
+    .col-actions-head,
+    .cell-actions {
+      text-align: center;
+    }
+
+    .btn-delete-row {
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: transform 0.28s var(--ease-spring), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-delete-row:hover:not(:disabled) {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+      transform: scale(1.08);
+      box-shadow: 0 4px 12px rgba(255, 59, 48, 0.16);
+    }
+
+    .btn-delete-row:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+
+    .btn-delete-row:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+
+    tbody tr.row-removing {
+      opacity: 0;
+      transform: translateX(14px) scale(0.985);
+      transition: opacity 0.24s var(--ease-apple), transform 0.24s var(--ease-apple);
+      pointer-events: none;
+    }
 
     .cell-id {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -1263,6 +1307,90 @@
       will-change: transform, opacity;
     }
 
+    /* macOS Alert Confirmation Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease-apple);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 360px;
+      padding: 22px 20px 18px;
+      border-radius: 20px;
+      background: var(--surface-elevated);
+      backdrop-filter: saturate(180%) blur(28px);
+      -webkit-backdrop-filter: saturate(180%) blur(28px);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 var(--specular), 0 24px 60px -12px rgba(0, 0, 0, 0.38);
+      text-align: center;
+      transform: scale(0.92) translateY(8px);
+      transition: transform 0.34s var(--ease-spring);
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-icon-badge {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .modal-desc {
+      margin: 0 0 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-danger {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0)), #ff3b30;
+      color: #ffffff;
+      box-shadow: 0 6px 18px -4px rgba(255, 59, 48, 0.45);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      box-shadow: 0 8px 22px -4px rgba(255, 59, 48, 0.58);
+      filter: brightness(1.05);
+    }
+
     [hidden] {
       display: none !important;
     }
@@ -1306,7 +1434,7 @@
       }
 
       table {
-        min-width: 620px;
+        min-width: 690px;
       }
     }
 
@@ -1337,7 +1465,7 @@
             <h1>ระบบยืม-คืนอุปกรณ์กีฬา</h1>
             <span class="live-pill">
               <span class="live-dot" aria-hidden="true"></span>
-              <span>พร้อมใช้งาน</span>
+              <span>อัปเดตอัตโนมัติทุก 2.5 วิ</span>
             </span>
           </div>
           <p class="subtitle">เลือกประเภทอุปกรณ์ แตะเปลี่ยนสถานะได้ทันทีในคลิกเดียว</p>
@@ -1533,6 +1661,7 @@
             <col class="col-borrower" />
             <col class="col-status" />
             <col class="col-created" />
+            <col class="col-actions" />
           </colgroup>
           <thead>
             <tr>
@@ -1541,6 +1670,7 @@
               <th scope="col">ผู้ยืม (borrower)</th>
               <th scope="col">สถานะ (status)</th>
               <th scope="col">วันที่สร้าง (created_at)</th>
+              <th scope="col" class="col-actions-head">จัดการ</th>
             </tr>
           </thead>
           <tbody id="table-body"></tbody>
@@ -1554,6 +1684,21 @@
     </div>
   </main>
 
+  <!-- macOS Confirmation Sheet สำหรับลบรายบุคคล -->
+  <div id="delete-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" hidden>
+    <div class="modal-sheet">
+      <div class="modal-icon-badge" aria-hidden="true">
+        <span class="icon" data-icon="trash" data-size="22"></span>
+      </div>
+      <h3 id="delete-modal-title" class="modal-title">ยืนยันการลบรายการ?</h3>
+      <p id="delete-modal-desc" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button id="delete-cancel-btn" type="button" class="btn btn-ghost">ยกเลิก</button>
+        <button id="delete-confirm-btn" type="button" class="btn btn-danger">ลบข้อมูล</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const REST_BASE_URL = "https://khipjhqsljuovytmjsps.supabase.co/rest/v1/";
@@ -1561,6 +1706,7 @@
       const TABLE_NAME = "borrow";
       const OTHER_ITEM_VALUE = "__other__";
       const THEME_STORAGE_KEY = "borrow_ui_theme";
+      const AUTO_REFRESH_MS = 2500;
       const STATUS_BORROWED = "ยืมอยู่";
       const STATUS_RETURNED = "คืนแล้ว";
 
@@ -1588,6 +1734,7 @@
         badminton: '<ellipse cx="15" cy="9" rx="4.5" ry="6" transform="rotate(45 15 9)"/><line x1="10.8" y1="13.2" x2="4.5" y2="19.5"/><line x1="3.5" y1="20.5" x2="5.5" y2="18.5" stroke-width="3"/><line x1="12.5" y1="6.5" x2="17.5" y2="11.5"/><line x1="11.5" y1="10" x2="15.5" y2="6"/>',
         pingpong: '<path d="M14.5 4.5a5.5 5.5 0 0 0-7.8 7.8l1.8 1.8a5.5 5.5 0 0 0 7.8-7.8Z"/><line x1="7.5" y1="16.5" x2="3.5" y2="20.5" stroke-width="2.8"/><circle cx="18.5" cy="17.5" r="2.5"/>',
         edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+        trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>',
         cube: '<path d="m21 16-9 5-9-5V8l9-5 9 5Z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>'
       };
 
@@ -1672,11 +1819,22 @@
       const searchClear = document.getElementById("search-clear");
       const toastStack = document.getElementById("toast-stack");
       const confettiLayer = document.getElementById("confetti-layer");
+      const deleteModal = document.getElementById("delete-modal");
+      const deleteModalDesc = document.getElementById("delete-modal-desc");
+      const deleteCancelBtn = document.getElementById("delete-cancel-btn");
+      const deleteConfirmBtn = document.getElementById("delete-confirm-btn");
 
       let allRows = [];
       let activeFilter = "all";
       let searchQuery = "";
       let flashedRowId = null;
+      let pendingDelete = null;
+      let isDeleting = false;
+      let isFetching = false;
+      let activeMutations = 0;
+      let mutationVersion = 0;
+      let lastRowsSignature = "";
+      let autoRefreshTimer = null;
       const statCounts = { total: 0, borrowed: 0, returned: 0 };
 
       /* ---------------- Theme ---------------- */
@@ -2074,12 +2232,15 @@
         const fragment = document.createDocumentFragment();
         for (let i = 0; i < 4; i++) {
           const tr = document.createElement("tr");
-          [55, 72, 68, 100, 75].forEach(function (w, idx) {
+          [55, 72, 68, 100, 75, 42].forEach(function (w, idx) {
             const td = document.createElement("td");
             const sk = document.createElement("div");
             sk.className = idx === 3 ? "skeleton-pill" : "skeleton-bar";
             if (idx !== 3) {
               sk.style.width = w + "%";
+            }
+            if (idx === 5) {
+              sk.style.margin = "0 auto";
             }
             td.appendChild(sk);
             tr.appendChild(td);
@@ -2094,7 +2255,7 @@
         tableBody.innerHTML = "";
         const tr = document.createElement("tr");
         const td = document.createElement("td");
-        td.colSpan = 5;
+        td.colSpan = 6;
 
         const box = document.createElement("div");
         box.className = "empty-state";
@@ -2244,6 +2405,15 @@
         return switchWrap;
       }
 
+      function getRowsSignature(rows) {
+        if (!Array.isArray(rows)) return "";
+        return rows
+          .map(function (r) {
+            return [r.id, r.item, r.borrower, r.status, r.created_at].join("\u001f");
+          })
+          .join("\u001e");
+      }
+
       async function updateBorrowStatus(row, newStatus, switchWrap, btnBorrowed, btnReturned, triggerBtn) {
         if (row.id === null || row.id === undefined || row.id === "") {
           showError("อัปเดตสถานะไม่สำเร็จ", "ไม่พบค่า ID ของรายการนี้ จึงไม่สามารถแก้ไขสถานะได้", null);
@@ -2254,6 +2424,8 @@
         hideError();
         btnBorrowed.disabled = true;
         btnReturned.disabled = true;
+        activeMutations += 1;
+        mutationVersion += 1;
 
         /* เลื่อน Thumb ล่วงหน้าแบบ macOS Spring เพื่อความลื่นไหล */
         setSwitchVisual(switchWrap, btnBorrowed, btnReturned, newStatus);
@@ -2309,6 +2481,8 @@
               : newStatus;
 
           row.status = updatedStatus;
+          mutationVersion += 1;
+          lastRowsSignature = getRowsSignature(allRows);
           flashedRowId = row.id;
           updateStats();
           updateLastUpdated();
@@ -2336,6 +2510,7 @@
             }
           );
         } finally {
+          activeMutations = Math.max(0, activeMutations - 1);
           btnBorrowed.disabled = false;
           btnReturned.disabled = false;
         }
@@ -2414,11 +2589,28 @@
           tdCreated.className = "cell-date";
           tdCreated.textContent = formatDate(row.created_at);
 
+          const tdActions = document.createElement("td");
+          tdActions.className = "cell-actions";
+          const deleteBtn = document.createElement("button");
+          deleteBtn.type = "button";
+          deleteBtn.className = "btn-delete-row";
+          deleteBtn.title = "ลบรายการนี้";
+          deleteBtn.setAttribute(
+            "aria-label",
+            "ลบรายการ " + displayValue(row.item) + " ของ " + displayValue(row.borrower)
+          );
+          deleteBtn.appendChild(createIconEl("trash", 15));
+          deleteBtn.addEventListener("click", function () {
+            openDeleteModal(row, tr);
+          });
+          tdActions.appendChild(deleteBtn);
+
           tr.appendChild(tdId);
           tr.appendChild(tdItem);
           tr.appendChild(tdBorrower);
           tr.appendChild(tdStatus);
           tr.appendChild(tdCreated);
+          tr.appendChild(tdActions);
 
           fragment.appendChild(tr);
         });
@@ -2428,13 +2620,158 @@
         tableBody.appendChild(fragment);
       }
 
-      /* ---------------- API Load & Submit ---------------- */
-      async function loadBorrowList() {
+      /* ---------------- Delete Modal & DELETE API ---------------- */
+      function openDeleteModal(row, trEl) {
+        if (row.id === null || row.id === undefined || row.id === "") {
+          showError("ลบข้อมูลไม่สำเร็จ", "ไม่พบค่า ID ของรายการนี้ จึงไม่สามารถลบได้", null);
+          return;
+        }
+        pendingDelete = { row: row, trEl: trEl };
+        deleteModalDesc.textContent =
+          "ต้องการลบรายการ \"" +
+          displayValue(row.item) +
+          "\" ของ \"" +
+          displayValue(row.borrower) +
+          "\" (#" +
+          displayValue(row.id) +
+          ") ใช่หรือไม่? การลบไม่สามารถกู้คืนได้";
+
+        deleteModal.hidden = false;
+        requestAnimationFrame(function () {
+          deleteModal.classList.add("open");
+          deleteCancelBtn.focus();
+        });
+      }
+
+      function closeDeleteModal() {
+        if (isDeleting) return;
+        deleteModal.classList.remove("open");
+        pendingDelete = null;
+        window.setTimeout(function () {
+          if (!deleteModal.classList.contains("open")) {
+            deleteModal.hidden = true;
+          }
+        }, 250);
+      }
+
+      async function confirmDeleteRow() {
+        if (!pendingDelete || isDeleting) return;
+        const targetRow = pendingDelete.row;
+        const targetTr = pendingDelete.trEl;
+
+        isDeleting = true;
+        activeMutations += 1;
+        mutationVersion += 1;
+        deleteCancelBtn.disabled = true;
+        deleteConfirmBtn.disabled = true;
+        deleteConfirmBtn.textContent = "กำลังลบ...";
         hideError();
-        refreshBtn.disabled = true;
-        refreshIcon.classList.add("icon-spin");
-        refreshLabel.textContent = "กำลังโหลด...";
-        renderSkeletonRows();
+
+        const endpoint =
+          REST_BASE_URL +
+          encodeURIComponent(TABLE_NAME) +
+          "?id=eq." +
+          encodeURIComponent(targetRow.id);
+
+        try {
+          const response = await fetch(endpoint, {
+            method: "DELETE",
+            headers: {
+              "apikey": SUPABASE_PUBLISHABLE_KEY,
+              "Accept": "application/json",
+              "Prefer": "return=representation"
+            }
+          });
+
+          const parsedBody = await parseResponseBody(response);
+
+          if (!response.ok) {
+            showError(
+              "ลบข้อมูลไม่สำเร็จ (HTTP " + response.status + ")",
+              extractErrorMessage(parsedBody, response),
+              {
+                status: response.status,
+                statusText: response.statusText,
+                url: endpoint,
+                response: parsedBody
+              }
+            );
+            return;
+          }
+
+          if (Array.isArray(parsedBody) && parsedBody.length === 0) {
+            showError(
+              "ลบข้อมูลไม่สำเร็จ",
+              "เซิร์ฟเวอร์ไม่ได้ลบข้อมูล (อาจติดนโยบาย RLS สำหรับการ DELETE หรือไม่พบรายการ ID นี้)",
+              { url: endpoint, id: targetRow.id, response: parsedBody }
+            );
+            return;
+          }
+
+          isDeleting = false;
+          closeDeleteModal();
+
+          if (targetTr && targetTr.parentNode) {
+            targetTr.classList.add("row-removing");
+          }
+
+          allRows = allRows.filter(function (item) {
+            return String(item.id) !== String(targetRow.id);
+          });
+          mutationVersion += 1;
+          lastRowsSignature = getRowsSignature(allRows);
+
+          updateStats();
+          renderQuickBorrowers();
+          updateLastUpdated();
+
+          window.setTimeout(function () {
+            renderFilteredRows(false);
+          }, 230);
+
+          showToast("ลบรายการ \"" + displayValue(targetRow.item) + "\" เรียบร้อย", "info");
+        } catch (err) {
+          showError(
+            "ไม่สามารถลบข้อมูลจากเซิร์ฟเวอร์ได้",
+            err && err.message ? err.message : String(err),
+            {
+              errorName: err && err.name ? err.name : "Error",
+              url: endpoint,
+              hint: "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต หรือนโยบาย RLS (DELETE) ของตาราง borrow"
+            }
+          );
+        } finally {
+          isDeleting = false;
+          activeMutations = Math.max(0, activeMutations - 1);
+          deleteCancelBtn.disabled = false;
+          deleteConfirmBtn.disabled = false;
+          deleteConfirmBtn.textContent = "ลบข้อมูล";
+          if (!deleteModal.hidden) {
+            closeDeleteModal();
+          }
+        }
+      }
+
+      /* ---------------- API Load & Submit ---------------- */
+      async function loadBorrowList(options) {
+        const silent = Boolean(options && options.silent);
+        if (isFetching) {
+          return;
+        }
+        if (silent && (activeMutations > 0 || !deleteModal.hidden)) {
+          return;
+        }
+
+        const startMutationVersion = mutationVersion;
+        isFetching = true;
+
+        if (!silent) {
+          hideError();
+          refreshBtn.disabled = true;
+          refreshIcon.classList.add("icon-spin");
+          refreshLabel.textContent = "กำลังโหลด...";
+          renderSkeletonRows();
+        }
 
         const endpoint =
           REST_BASE_URL +
@@ -2444,6 +2781,7 @@
         try {
           const response = await fetch(endpoint, {
             method: "GET",
+            cache: "no-store",
             headers: {
               "apikey": SUPABASE_PUBLISHABLE_KEY,
               "Accept": "application/json"
@@ -2452,57 +2790,81 @@
 
           const parsedBody = await parseResponseBody(response);
 
+          /* ข้ามผลลัพธ์เก่าหากมีการเพิ่ม/แก้ไข/ลบเกิดขึ้นระหว่างรอคำตอบ */
+          if (silent && (startMutationVersion !== mutationVersion || activeMutations > 0)) {
+            return;
+          }
+
           if (!response.ok) {
-            showError(
-              "โหลดข้อมูลไม่สำเร็จ (HTTP " + response.status + ")",
-              extractErrorMessage(parsedBody, response),
-              {
-                status: response.status,
-                statusText: response.statusText,
-                url: endpoint,
-                response: parsedBody
-              }
-            );
-            allRows = [];
-            updateStats();
-            renderEmptyState("ไม่สามารถแสดงข้อมูลได้", "โปรดตรวจสอบรายละเอียดข้อผิดพลาดด้านบน", false);
+            if (!silent) {
+              showError(
+                "โหลดข้อมูลไม่สำเร็จ (HTTP " + response.status + ")",
+                extractErrorMessage(parsedBody, response),
+                {
+                  status: response.status,
+                  statusText: response.statusText,
+                  url: endpoint,
+                  response: parsedBody
+                }
+              );
+              allRows = [];
+              lastRowsSignature = "";
+              updateStats();
+              renderEmptyState("ไม่สามารถแสดงข้อมูลได้", "โปรดตรวจสอบรายละเอียดข้อผิดพลาดด้านบน", false);
+            }
             return;
           }
 
           if (!Array.isArray(parsedBody)) {
-            showError(
-              "รูปแบบข้อมูลไม่ถูกต้อง",
-              "ระบบได้รับข้อมูลที่ไม่ใช่รายการอาร์เรย์จาก API",
-              { url: endpoint, response: parsedBody }
-            );
-            allRows = [];
-            updateStats();
-            renderEmptyState("รูปแบบข้อมูลไม่ถูกต้อง", "ข้อมูลจาก API ไม่ใช่อาร์เรย์", false);
+            if (!silent) {
+              showError(
+                "รูปแบบข้อมูลไม่ถูกต้อง",
+                "ระบบได้รับข้อมูลที่ไม่ใช่รายการอาร์เรย์จาก API",
+                { url: endpoint, response: parsedBody }
+              );
+              allRows = [];
+              lastRowsSignature = "";
+              updateStats();
+              renderEmptyState("รูปแบบข้อมูลไม่ถูกต้อง", "ข้อมูลจาก API ไม่ใช่อาร์เรย์", false);
+            }
             return;
           }
 
-          allRows = parsedBody;
-          updateStats();
-          renderQuickBorrowers();
-          renderFilteredRows(true);
+          const nextSig = getRowsSignature(parsedBody);
+          const hasChanged = nextSig !== lastRowsSignature;
+
+          if (!silent || hasChanged) {
+            allRows = parsedBody;
+            lastRowsSignature = nextSig;
+            updateStats();
+            renderQuickBorrowers();
+            renderFilteredRows(!silent);
+          }
+
           updateLastUpdated();
         } catch (err) {
-          showError(
-            "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้",
-            err && err.message ? err.message : String(err),
-            {
-              errorName: err && err.name ? err.name : "Error",
-              url: endpoint,
-              hint: "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต, การตั้งค่า CORS หรือนโยบาย RLS ของตาราง borrow"
-            }
-          );
-          allRows = [];
-          updateStats();
-          renderEmptyState("เกิดข้อผิดพลาดในการเชื่อมต่อ", "กดปุ่มรีเฟรชเพื่อลองใหม่อีกครั้ง", false);
+          if (!silent) {
+            showError(
+              "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้",
+              err && err.message ? err.message : String(err),
+              {
+                errorName: err && err.name ? err.name : "Error",
+                url: endpoint,
+                hint: "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต, การตั้งค่า CORS หรือนโยบาย RLS ของตาราง borrow"
+              }
+            );
+            allRows = [];
+            lastRowsSignature = "";
+            updateStats();
+            renderEmptyState("เกิดข้อผิดพลาดในการเชื่อมต่อ", "กดปุ่มรีเฟรชเพื่อลองใหม่อีกครั้ง", false);
+          }
         } finally {
-          refreshBtn.disabled = false;
-          refreshIcon.classList.remove("icon-spin");
-          refreshLabel.textContent = "รีเฟรชข้อมูล";
+          isFetching = false;
+          if (!silent) {
+            refreshBtn.disabled = false;
+            refreshIcon.classList.remove("icon-spin");
+            refreshLabel.textContent = "รีเฟรชข้อมูล";
+          }
         }
       }
 
@@ -2520,6 +2882,16 @@
         hideError();
         saveBtn.disabled = true;
         saveBtnLabel.textContent = "กำลังบันทึก...";
+        activeMutations += 1;
+        mutationVersion += 1;
+        let mutationReleased = false;
+
+        function releaseMutation() {
+          if (!mutationReleased) {
+            mutationReleased = true;
+            activeMutations = Math.max(0, activeMutations - 1);
+          }
+        }
 
         const endpoint = REST_BASE_URL + encodeURIComponent(TABLE_NAME);
 
@@ -2556,8 +2928,22 @@
           }
 
           const createdRow = Array.isArray(parsedBody) && parsedBody[0] ? parsedBody[0] : null;
-          if (createdRow && createdRow.id !== undefined) {
-            flashedRowId = createdRow.id;
+          if (createdRow) {
+            if (createdRow.id !== undefined) {
+              flashedRowId = createdRow.id;
+            }
+            /* แสดงรายการที่เพิ่งเพิ่มทันทีโดยไม่ต้องรอรีเฟรช */
+            allRows = [createdRow].concat(
+              allRows.filter(function (r) {
+                return createdRow.id === undefined || String(r.id) !== String(createdRow.id);
+              })
+            );
+            mutationVersion += 1;
+            lastRowsSignature = getRowsSignature(allRows);
+            updateStats();
+            renderQuickBorrowers();
+            renderFilteredRows(false);
+            updateLastUpdated();
           }
 
           borrowForm.reset();
@@ -2568,7 +2954,11 @@
 
           launchConfetti(saveBtn);
           showToast("บันทึกการยืม \"" + check.item + "\" เรียบร้อย", "success");
-          await loadBorrowList();
+
+          if (!createdRow) {
+            releaseMutation();
+            await loadBorrowList({ silent: true });
+          }
         } catch (err) {
           showError(
             "ไม่สามารถบันทึกข้อมูลไปยังเซิร์ฟเวอร์ได้",
@@ -2580,9 +2970,21 @@
             }
           );
         } finally {
+          releaseMutation();
           saveBtn.disabled = false;
           saveBtnLabel.textContent = "บันทึกการยืม";
         }
+      }
+
+      function startAutoRefresh() {
+        if (autoRefreshTimer) {
+          window.clearInterval(autoRefreshTimer);
+        }
+        autoRefreshTimer = window.setInterval(function () {
+          if (!document.hidden) {
+            loadBorrowList({ silent: true });
+          }
+        }, AUTO_REFRESH_MS);
       }
 
       /* ---------------- Event Listeners ---------------- */
@@ -2609,8 +3011,15 @@
 
       themeBtn.addEventListener("click", toggleTheme);
       errorClose.addEventListener("click", hideError);
-      refreshBtn.addEventListener("click", loadBorrowList);
+      refreshBtn.addEventListener("click", function () {
+        loadBorrowList({ silent: false });
+      });
       borrowForm.addEventListener("submit", handleBorrowSubmit);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+          loadBorrowList({ silent: true });
+        }
+      });
 
       equipChips.forEach(function (chip) {
         chip.addEventListener("click", function () {
@@ -2662,15 +3071,25 @@
         positionFilterThumb(true);
       });
 
+      deleteCancelBtn.addEventListener("click", closeDeleteModal);
+      deleteConfirmBtn.addEventListener("click", confirmDeleteRow);
+      deleteModal.addEventListener("click", function (event) {
+        if (event.target === deleteModal) {
+          closeDeleteModal();
+        }
+      });
+
       document.addEventListener("keydown", function (event) {
         const tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : "";
         const isTyping = tag === "input" || tag === "textarea" || tag === "select";
 
-        if (event.key === "/" && !isTyping) {
+        if (event.key === "/" && !isTyping && deleteModal.hidden) {
           event.preventDefault();
           searchInput.focus();
         } else if (event.key === "Escape") {
-          if (errorPanel.classList.contains("visible")) {
+          if (!deleteModal.hidden) {
+            closeDeleteModal();
+          } else if (errorPanel.classList.contains("visible")) {
             hideError();
           } else if (document.activeElement === searchInput && searchInput.value) {
             searchQuery = "";
@@ -2685,7 +3104,8 @@
       initTheme();
       selectEquipmentChip("");
       positionFilterThumb(true);
-      loadBorrowList();
+      loadBorrowList({ silent: false });
+      startAutoRefresh();
     })();
   </script>
 </body>
